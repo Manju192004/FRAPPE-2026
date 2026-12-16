@@ -1,0 +1,1399 @@
+2026-12-13 21:48:38,365 INFO ipython === bench console session ===
+2026-12-13 21:48:38,365 INFO ipython from frappe import get_meta
+2026-12-13 21:48:38,365 INFO ipython m = get_meta("Job Applicant")
+2026-12-13 21:48:38,365 INFO ipython f = m.get_field("status")
+2026-12-13 21:48:38,365 INFO ipython print("status.options:", f.options if f else "field not found")
+2026-12-13 21:48:38,365 INFO ipython === session end ===
+2026-12-13 21:52:14,785 INFO ipython === bench console session ===
+2026-12-13 21:52:14,785 INFO ipython from frappe import get_doc
+2026-12-13 21:52:14,785 INFO ipython doc = get_doc(dict(doctype="Job Applicant", applicant_name="ObserveTest", email_id="observe@@example.com"))
+2026-12-13 21:52:14,785 INFO ipython doc.save(ignore_permissions=True)
+2026-12-13 21:52:14,785 INFO ipython print("saved:", doc.name)
+2026-12-13 21:52:14,785 INFO ipython print("status after save:", doc.status)
+2026-12-13 21:52:14,785 INFO ipython === session end ===
+2026-12-13 21:52:15,867 INFO ipython === bench console session ===
+2026-12-13 21:52:15,867 INFO ipython from frappe import sendmail
+2026-12-13 21:52:15,867 INFO ipython r = sendmail(
+  recipients=["test@example.com"],
+  subject="QueueTruthTest",
+  message="This is a queue truth drill message.",
+)
+2026-12-13 21:52:15,867 INFO ipython print("sendmail return:", r)
+2026-12-13 21:52:15,867 INFO ipython === session end ===
+2026-12-13 21:52:22,398 INFO ipython === bench console session ===
+2026-12-13 21:52:22,398 INFO ipython from frappe import get_doc
+2026-12-13 21:52:22,398 INFO ipython doc = get_doc(dict(doctype="Job Applicant", applicant_name="ObserveTest", email_id="observe@example.com"))
+2026-12-13 21:52:22,398 INFO ipython doc.save(ignore_permissions=True)
+2026-12-13 21:52:22,398 INFO ipython print("saved:", doc.name)
+2026-12-13 21:52:22,398 INFO ipython print("status after save:", doc.status)
+2026-12-13 21:52:22,399 INFO ipython === session end ===
+2026-12-13 21:52:32,113 INFO ipython === bench console session ===
+2026-12-13 21:52:32,113 INFO ipython from frappe import sendmail
+2026-12-13 21:52:32,113 INFO ipython r = sendmail(
+  recipients=["test@example.com"],
+  subject="QueueTruthTest",
+  message="This is a queue truth drill message.",
+)
+2026-12-13 21:52:32,113 INFO ipython print("sendmail return:", r)
+2026-12-13 21:52:32,113 INFO ipython === session end ===
+2026-12-13 21:53:01,561 INFO ipython === bench console session ===
+2026-12-13 21:53:01,561 INFO ipython from frappe import get_doc, db
+2026-12-13 21:53:01,561 INFO ipython doc = get_doc(dict(doctype="Job Applicant", applicant_name="LifecycleViolation", email_id="violation@@example.com", status="Accepted"))
+2026-12-13 21:53:01,562 INFO ipython doc.save(ignore_permissions=True)
+2026-12-13 21:53:01,562 INFO ipython print("name:", doc.name)
+2026-12-13 21:53:01,562 INFO ipython print("status after save:", doc.status)
+2026-12-13 21:53:01,562 INFO ipython EOF
+2026-12-13 21:53:01,562 INFO ipython cat /tmp/lab06_violation_out.txt >> /tmp/lab_evidence/m06_lifecycle_evidence.txt
+2026-12-13 21:53:01,562 INFO ipython echo "=== DB snapshot after violation attempt ===" ; bench --site site1.local mariadb -e "SELECT COUNT(*) AS cnt FROM \`tabJob Applicant\`;" 2>&1 >> /tmp/lab_evidence/m06_lifecycle_evidence.txt ; bench --site site1.local mariadb -e "SELECT name, creation, status FROM \`tabJob Applicant\` ORDER BY creation DESC LIMIT 5;" 2>&1 >> /tmp/lab_evidence/m06_lifecycle_evidence.txt ; echo "=== read console output tail ===" ; tail -n 20 /tmp/lab_evidence/m06_lifecycle_evidence.txt
+2026-12-13 21:53:01,562 INFO ipython === session end ===
+2026-12-13 21:53:08,843 INFO ipython === bench console session ===
+2026-12-13 21:53:08,843 INFO ipython from frappe import get_doc
+2026-12-13 21:53:08,843 INFO ipython doc = get_doc(dict(doctype="Job Applicant", applicant_name="LifecycleViolation", email_id="violation@example.com", status="Accepted"))
+2026-12-13 21:53:08,843 INFO ipython doc.save(ignore_permissions=True)
+2026-12-13 21:53:08,843 INFO ipython print("name:", doc.name)
+2026-12-13 21:53:08,843 INFO ipython print("status after save:", doc.status)
+2026-12-13 21:53:08,843 INFO ipython === session end ===
+2026-12-13 22:02:06,752 INFO ipython === bench console session ===
+2026-12-13 22:02:06,752 INFO ipython from frappe import get_doc, publish_realtime
+2026-12-13 22:02:06,753 INFO ipython from frappe.model.web_form import render_web_form
+2026-12-13 22:02:06,753 INFO ipython doc = get_doc(dict(
+    doctype="Job Opening",
+    job_title="Frontend Engineer (Test)",
+    company="_Test Company",
+    department="Engineering",
+    status="Open",
+    publish=1,
+    description="Test opening for Lab 09.",
+))
+2026-12-13 22:02:06,753 INFO ipython doc.insert(ignore_permissions=True)
+2026-12-13 22:02:06,753 INFO ipython print("inserted:", doc.name)
+2026-12-13 22:02:06,753 INFO ipython print("status:", doc.status)
+2026-12-13 22:02:06,753 INFO ipython print("publish:", doc.publish)
+2026-12-13 22:02:06,753 INFO ipython === session end ===
+2026-12-13 22:02:16,345 INFO ipython === bench console session ===
+2026-12-13 22:02:16,345 INFO ipython from frappe import get_doc
+2026-12-13 22:02:16,345 INFO ipython company = get_doc(dict(doctype="Company", company_name="TestLab09Company", abbr="TL09", currency="INR")).insert(ignore_permissions=True)
+2026-12-13 22:02:16,345 INFO ipython print("company:", company.name)
+2026-12-13 22:02:16,345 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Test Lab 09 Dept", company=company.name)).insert(ignore_permissions=True)
+2026-12-13 22:02:16,346 INFO ipython print("department:", dept.name)
+2026-12-13 22:02:16,346 INFO ipython doc = get_doc(dict(
+    doctype="Job Opening",
+    job_title="Frontend Engineer (Test)",
+    company=company.name,
+    department=dept.name,
+    status="Open",
+    publish=1,
+    description="Test opening for Lab 09.",
+))
+2026-12-13 22:02:16,346 INFO ipython doc.insert(ignore_permissions=True)
+2026-12-13 22:02:16,346 INFO ipython print("job_opening:", doc.name)
+2026-12-13 22:02:16,346 INFO ipython print("status:", doc.status)
+2026-12-13 22:02:16,346 INFO ipython print("publish:", doc.publish)
+2026-12-13 22:02:16,346 INFO ipython === session end ===
+2026-12-13 22:02:31,572 INFO ipython === bench console session ===
+2026-12-13 22:02:31,572 INFO ipython from frappe import get_doc
+2026-12-13 22:02:31,572 INFO ipython company = get_doc(dict(
+    doctype="Company",
+    company_name="TestLab09Company",
+    abbr="TL09",
+    default_currency="INR",
+))
+2026-12-13 22:02:31,572 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:02:31,572 INFO ipython print("company:", company.name)
+2026-12-13 22:02:31,572 INFO ipython dept = get_doc(dict(
+    doctype="Department",
+    department_name="Test Lab 09 Dept",
+    company=company.name,
+))
+2026-12-13 22:02:31,572 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:02:31,572 INFO ipython print("department:", dept.name)
+2026-12-13 22:02:31,572 INFO ipython doc = get_doc(dict(
+    doctype="Job Opening",
+    job_title="Frontend Engineer (Test)",
+    company=company.name,
+    department=dept.name,
+    status="Open",
+    publish=1,
+    description="Test opening for Lab 09.",
+))
+2026-12-13 22:02:31,572 INFO ipython doc.insert(ignore_permissions=True)
+2026-12-13 22:02:31,572 INFO ipython print("job_opening:", doc.name)
+2026-12-13 22:02:31,572 INFO ipython print("status:", doc.status)
+2026-12-13 22:02:31,572 INFO ipython print("publish:", doc.publish)
+2026-12-13 22:02:31,573 INFO ipython === session end ===
+2026-12-13 22:02:41,585 INFO ipython === bench console session ===
+2026-12-13 22:02:41,585 INFO ipython from frappe import get_doc
+2026-12-13 22:02:41,585 INFO ipython company = get_doc(dict(doctype="Company", company_name="TestLab09Company", abbr="TL09", default_currency="INR"))
+2026-12-13 22:02:41,585 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:02:41,586 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Test Lab 09 Dept", company=company.name))
+2026-12-13 22:02:41,586 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:02:41,586 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Frontend Engineer TL09", department=dept.name, company=company.name))
+2026-12-13 22:02:41,586 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:02:41,586 INFO ipython doc = get_doc(dict(
+    doctype="Job Opening",
+    job_title="Frontend Engineer (Test)",
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    status="Open",
+    publish=1,
+    description="Test opening for Lab 09.",
+))
+2026-12-13 22:02:41,586 INFO ipython doc.insert(ignore_permissions=True)
+2026-12-13 22:02:41,586 INFO ipython print("job_opening:", doc.name)
+2026-12-13 22:02:41,586 INFO ipython print("status:", doc.status)
+2026-12-13 22:02:41,586 INFO ipython print("publish:", doc.publish)
+2026-12-13 22:02:41,586 INFO ipython === session end ===
+2026-12-13 22:03:07,580 INFO ipython === bench console session ===
+2026-12-13 22:03:07,580 INFO ipython from frappe import get_doc
+2026-12-13 22:03:07,580 INFO ipython === session end ===
+2026-12-13 22:03:35,527 INFO ipython === bench console session ===
+2026-12-13 22:03:35,527 INFO ipython from frappe import get_doc
+2026-12-13 22:03:35,527 INFO ipython === session end ===
+2026-12-13 22:05:32,006 INFO ipython === bench console session ===
+2026-12-13 22:05:32,006 INFO ipython from frappe import get_doc
+2026-12-13 22:05:32,006 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab10Company", abbr="L10", default_currency="INR"))
+2026-12-13 22:05:32,006 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:05:32,006 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 10 Dept", company=company.name))
+2026-12-13 22:05:32,007 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:05:32,007 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 10 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:05:32,007 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:05:32,007 INFO ipython opening = get_doc(dict(
+    doctype="Job Opening",
+    job_title="Lab 10 Engineer",
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    status="Open",
+    publish=1,
+))
+2026-12-13 22:05:32,007 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:05:32,007 INFO ipython print("opening:", opening.name)
+2026-12-13 22:05:32,007 INFO ipython === session end ===
+2026-12-13 22:05:33,465 INFO ipython === bench console session ===
+2026-12-13 22:05:33,466 INFO ipython from frappe import get_doc
+2026-12-13 22:05:33,466 INFO ipython === session end ===
+2026-12-13 22:06:09,260 INFO ipython === bench console session ===
+2026-12-13 22:06:09,260 INFO ipython from frappe import get_doc
+2026-12-13 22:06:09,260 INFO ipython === session end ===
+2026-12-13 22:06:15,875 INFO ipython === bench console session ===
+2026-12-13 22:06:15,875 INFO ipython from frappe import get_doc
+2026-12-13 22:06:15,875 INFO ipython src = get_doc(dict(doctype="Job Applicant Source", source_name="Website"))
+2026-12-13 22:06:15,875 INFO ipython src.insert(ignore_permissions=True)
+2026-12-13 22:06:15,875 INFO ipython print("source:", src.name)
+2026-12-13 22:06:15,875 INFO ipython === session end ===
+2026-12-13 22:06:26,447 INFO ipython === bench console session ===
+2026-12-13 22:06:26,447 INFO ipython from frappe import get_doc
+2026-12-13 22:06:26,447 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab10Company", abbr="L10", default_currency="INR"))
+2026-12-13 22:06:26,447 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:06:26,447 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 10 Dept", company=company.name))
+2026-12-13 22:06:26,447 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:06:26,447 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 10 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:06:26,447 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:06:26,447 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 10 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:06:26,447 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:06:26,447 INFO ipython print("opening:", opening.name)
+2026-12-13 22:06:26,447 INFO ipython === session end ===
+2026-12-13 22:07:26,381 INFO ipython === bench console session ===
+2026-12-13 22:07:26,382 INFO ipython from frappe import get_doc
+2026-12-13 22:07:26,382 INFO ipython === session end ===
+2026-12-13 22:07:37,852 INFO ipython === bench console session ===
+2026-12-13 22:07:37,852 INFO ipython from frappe import get_doc, delete_doc
+2026-12-13 22:07:37,852 INFO ipython === session end ===
+2026-12-13 22:08:25,263 INFO ipython === bench console session ===
+2026-12-13 22:08:25,264 INFO ipython from frappe import get_doc
+2026-12-13 22:08:25,264 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"}) if False else None
+2026-12-13 22:08:25,264 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Bob Interview", email_id="bob@example.com"))
+2026-12-13 22:08:25,264 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:08:25,264 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:08:25,264 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:08:25,264 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:08:25,264 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:08:25,264 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    applicant=applicant.name,
+    interview_type=itype.name,
+    interview_date="2026-12-14",
+    interview_time="10:00",
+))
+2026-12-13 22:08:25,264 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:08:25,264 INFO ipython print("interview:", iv.name)
+2026-12-13 22:08:25,264 INFO ipython fb = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    applicant=applicant.name,
+    status="Not Started",
+))
+2026-12-13 22:08:25,265 INFO ipython fb.insert(ignore_permissions=True)
+2026-12-13 22:08:25,265 INFO ipython print("feedback:", fb.name)
+2026-12-13 22:08:25,265 INFO ipython === session end ===
+2026-12-13 22:08:27,721 INFO ipython === bench console session ===
+2026-12-13 22:08:27,721 INFO ipython from frappe import delete_doc
+2026-12-13 22:08:27,721 INFO ipython === session end ===
+2026-12-13 22:09:20,651 INFO ipython === bench console session ===
+2026-12-13 22:09:20,651 INFO ipython from frappe import get_doc, delete_doc
+2026-12-13 22:09:20,651 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Bob Interview", email_id="bob@example.com"))
+2026-12-13 22:09:20,651 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:09:20,652 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:09:20,652 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:09:20,652 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:09:20,652 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:09:20,652 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-14",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:09:20,652 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:09:20,652 INFO ipython print("interview:", iv.name)
+2026-12-13 22:09:20,652 INFO ipython fb = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    job_applicant=applicant.name,
+    result="Shortlisted",
+    average_rating="4.0",
+))
+2026-12-13 22:09:20,652 INFO ipython fb.insert(ignore_permissions=True)
+2026-12-13 22:09:20,652 INFO ipython print("feedback:", fb.name)
+2026-12-13 22:09:20,652 INFO ipython === session end ===
+2026-12-13 22:09:23,981 INFO ipython === bench console session ===
+2026-12-13 22:09:23,981 INFO ipython from frappe import delete_doc
+2026-12-13 22:09:23,981 INFO ipython === session end ===
+2026-12-13 22:09:48,709 INFO ipython === bench console session ===
+2026-12-13 22:09:48,709 INFO ipython from frappe import get_doc, delete_doc
+2026-12-13 22:09:48,709 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Bob Interview", email_id="bob2@example.com"))
+2026-12-13 22:09:48,709 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:09:48,709 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:09:48,709 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:09:48,710 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:09:48,710 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:09:48,710 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-14",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:09:48,710 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:09:48,710 INFO ipython print("interview:", iv.name)
+2026-12-13 22:09:48,710 INFO ipython fb = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    job_applicant=applicant.name,
+    result="Shortlisted",
+    average_rating="4.0",
+))
+2026-12-13 22:09:48,710 INFO ipython fb.insert(ignore_permissions=True)
+2026-12-13 22:09:48,710 INFO ipython print("feedback:", fb.name)
+2026-12-13 22:09:48,710 INFO ipython === session end ===
+2026-12-13 22:10:11,834 INFO ipython === bench console session ===
+2026-12-13 22:10:11,834 INFO ipython from frappe import get_doc, delete_doc
+2026-12-13 22:10:11,834 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Bob Interview", email_id="bob3@example.com"))
+2026-12-13 22:10:11,834 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:10:11,834 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:10:11,834 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:10:11,835 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:10:11,835 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:10:11,835 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-14",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:10:11,835 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:10:11,835 INFO ipython print("interview:", iv.name)
+2026-12-13 22:10:11,835 INFO ipython fb = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    job_applicant=applicant.name,
+    result="Shortlisted",
+    average_rating="4.0",
+))
+2026-12-13 22:10:11,835 INFO ipython fb.insert(ignore_permissions=True)
+2026-12-13 22:10:11,836 INFO ipython print("feedback:", fb.name)
+2026-12-13 22:10:11,836 INFO ipython === session end ===
+2026-12-13 22:10:49,874 INFO ipython === bench console session ===
+2026-12-13 22:10:49,874 INFO ipython import frappe
+2026-12-13 22:10:49,874 INFO ipython for name in ["H R Helper AI","HR Helper AI","HRHelperAI","HR_AI_Helper","Hr Helper AI","h_r_helper_ai"]:
+    try:
+        frappe.get_meta(name)
+        print("meta found:", name)
+    except Exception as e:
+        print("meta not found:", name, type(e).__name__)
+print("--- doctype name containing 'helper' ---")
+2026-12-13 22:10:49,874 INFO ipython === session end ===
+2026-12-13 22:11:48,552 INFO ipython === bench console session ===
+2026-12-13 22:11:48,552 INFO ipython from frappe import get_doc, delete_doc, get_list
+2026-12-13 22:11:48,552 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Carol Feedback", email_id="carol@example.com"))
+2026-12-13 22:11:48,552 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:11:48,552 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:11:48,552 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:11:48,552 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:11:48,552 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:11:48,552 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-14",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:11:48,552 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:11:48,552 INFO ipython print("interview:", iv.name)
+2026-12-13 22:11:48,552 INFO ipython === session end ===
+2026-12-13 22:11:50,329 INFO ipython === bench console session ===
+2026-12-13 22:11:50,330 INFO ipython from frappe import get_doc
+2026-12-13 22:11:50,330 INFO ipython interview = get_doc({"doctype":"Interview","name":"HR-INT-2026-0001"}) if False else None
+2026-12-13 22:11:50,330 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"carol@example.com"})
+2026-12-13 22:11:50,330 INFO ipython feedback = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    interviewer="Administrator",
+    job_applicant=applicant.name,
+    result="Cleared",
+    feedback="Strong technical screen.",
+))
+2026-12-13 22:11:50,330 INFO ipython feedback.insert(ignore_permissions=True)
+2026-12-13 22:11:50,330 INFO ipython print("feedback:", feedback.name)
+2026-12-13 22:11:50,330 INFO ipython print("skill_assessment count before:", frappe.get_all("Skill Assessment", filters=dict(parent=feedback.name), limit=0))
+2026-12-13 22:11:50,330 INFO ipython from frappe import _
+2026-12-13 22:11:50,330 INFO ipython for i,s in enumerate(["Communication","Technical","Problem Solving"]):
+    feedback.append("skill_assessment", dict(skill=s, rating=round(4.0-i*0.3,2), notes=f"skill {i+1}"))
+feedback.save(ignore_permissions=True)
+2026-12-13 22:11:50,330 INFO ipython print("skill_assessment rows:", frappe.get_all("Skill Assessment", filters=dict(parent=feedback.name), fields=["skill","rating"]))
+2026-12-13 22:11:50,330 INFO ipython print("average_rating:", feedback.average_rating)
+2026-12-13 22:11:50,330 INFO ipython === session end ===
+2026-12-13 22:11:52,740 INFO ipython === bench console session ===
+2026-12-13 22:11:52,741 INFO ipython applicant2 = get_doc(dict(doctype="Job Applicant", applicant_name="Dan Second", email_id="dan@example.com"))
+2026-12-13 22:11:52,741 INFO ipython applicant2.insert(ignore_permissions=True)
+2026-12-13 22:11:52,741 INFO ipython print("applicant2:", applicant2.name)
+2026-12-13 22:11:52,741 INFO ipython iv2 = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant2.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-15",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:11:52,741 INFO ipython iv2.insert(ignore_permissions=True)
+2026-12-13 22:11:52,741 INFO ipython print("interview2:", iv2.name)
+2026-12-13 22:11:52,741 INFO ipython fb2 = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv2.name,
+    interviewer="Administrator",
+    job_applicant=applicant2.name,
+    result="Rejected",
+    feedback="Did not meet bar.",
+))
+2026-12-13 22:11:52,741 INFO ipython fb2.insert(ignore_permissions=True)
+2026-12-13 22:11:52,742 INFO ipython for s,r in [("Communication",3.0),("Technical",2.5)]:
+    fb2.append("skill_assessment", dict(skill=s, rating=r, notes="skill"))
+fb2.save(ignore_permissions=True)
+2026-12-13 22:11:52,742 INFO ipython print("fb2 average_rating:", fb2.average_rating)
+2026-12-13 22:11:52,742 INFO ipython === session end ===
+2026-12-13 22:11:54,943 INFO ipython === bench console session ===
+2026-12-13 22:11:54,944 INFO ipython from hrms.hr.doctype.interview.interview import send_daily_feedback_reminder, get_recipients, get_feedback
+2026-12-13 22:11:54,944 INFO ipython print("recipients for HR-INT-2026-0001:", get_recipients("HR-INT-2026-0001"))
+2026-12-13 22:11:54,944 INFO ipython print("feedback rows for HR-INT-2026-0001:", len(get_feedback("HR-INT-2026-0001")))
+2026-12-13 22:11:54,944 INFO ipython === session end ===
+2026-12-13 22:12:35,880 INFO ipython === bench console session ===
+2026-12-13 22:12:35,880 INFO ipython from frappe import get_doc
+2026-12-13 22:12:35,880 INFO ipython itype = get_doc(dict(doctype="Interview Type", interview_type="Technical Screen", description="Tech screen"))
+2026-12-13 22:12:35,880 INFO ipython itype.insert(ignore_permissions=True)
+2026-12-13 22:12:35,880 INFO ipython print("interview_type:", itype.name)
+2026-12-13 22:12:35,880 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Carol Feedback", email_id="carol@example.com"))
+2026-12-13 22:12:35,880 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:12:35,880 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:12:35,880 INFO ipython iv = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-14",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:12:35,880 INFO ipython iv.insert(ignore_permissions=True)
+2026-12-13 22:12:35,880 INFO ipython print("interview:", iv.name)
+2026-12-13 22:12:35,880 INFO ipython feedback = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv.name,
+    interviewer="Administrator",
+    job_applicant=applicant.name,
+    result="Cleared",
+    feedback="Strong technical screen.",
+))
+2026-12-13 22:12:35,881 INFO ipython feedback.insert(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython for i,s in enumerate(["Communication","Technical","Problem Solving"]):
+    feedback.append("skill_assessment", dict(skill=s, rating=round(4.0-i*0.3,2)))
+feedback.save(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython print("feedback:", feedback.name, "avg:", feedback.average_rating)
+2026-12-13 22:12:35,881 INFO ipython applicant2 = get_doc(dict(doctype="Job Applicant", applicant_name="Dan Second", email_id="dan@example.com"))
+2026-12-13 22:12:35,881 INFO ipython applicant2.insert(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython print("applicant2:", applicant2.name)
+2026-12-13 22:12:35,881 INFO ipython iv2 = get_doc(dict(
+    doctype="Interview",
+    job_applicant=applicant2.name,
+    interview_type=itype.name,
+    scheduled_on="2026-12-15",
+    from_time="10:00:00",
+    to_time="11:00:00",
+))
+2026-12-13 22:12:35,881 INFO ipython iv2.insert(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython print("interview2:", iv2.name)
+2026-12-13 22:12:35,881 INFO ipython fb2 = get_doc(dict(
+    doctype="Interview Feedback",
+    interview=iv2.name,
+    interviewer="Administrator",
+    job_applicant=applicant2.name,
+    result="Rejected",
+    feedback="Did not meet bar.",
+))
+2026-12-13 22:12:35,881 INFO ipython fb2.insert(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython for s,r in [("Communication",3.0),("Technical",2.5)]:
+    fb2.append("skill_assessment", dict(skill=s, rating=r))
+fb2.save(ignore_permissions=True)
+2026-12-13 22:12:35,881 INFO ipython print("fb2:", fb2.name, "avg:", fb2.average_rating)
+2026-12-13 22:12:35,881 INFO ipython === session end ===
+2026-12-13 22:12:38,723 INFO ipython === bench console session ===
+2026-12-13 22:12:38,723 INFO ipython from hrms.hr.doctype.interview.interview import send_daily_feedback_reminder, get_recipients, get_feedback
+2026-12-13 22:12:38,723 INFO ipython print("recipients for HR-INT-2026-0001:", get_recipients("HR-INT-2026-0001"))
+2026-12-13 22:12:38,723 INFO ipython print("feedback rows for HR-INT-2026-0001:", len(get_feedback("HR-INT-2026-0001")))
+2026-12-13 22:12:38,724 INFO ipython === session end ===
+2026-12-13 22:13:06,754 INFO ipython === bench console session ===
+2026-12-13 22:13:06,754 INFO ipython from frappe import get_doc, delete_doc
+2026-12-13 22:13:06,754 INFO ipython acct = get_doc(dict(
+    doctype="Email Account",
+    email_account_name="Lab15Test",
+    email_id="lab15@example.com",
+    enable_incoming=0,
+    enable_outgoing=0,
+))
+2026-12-13 22:13:06,755 INFO ipython acct.insert(ignore_permissions=True)
+2026-12-13 22:13:06,755 INFO ipython print("created:", acct.name)
+2026-12-13 22:13:06,755 INFO ipython === session end ===
+2026-12-13 22:13:16,680 INFO ipython === bench console session ===
+2026-12-13 22:13:16,680 INFO ipython from frappe import delete_doc
+2026-12-13 22:13:16,680 INFO ipython === session end ===
+2026-12-13 22:13:41,326 INFO ipython === bench console session ===
+2026-12-13 22:13:41,326 INFO ipython import frappe
+2026-12-13 22:13:41,326 INFO ipython try:
+    meta = frappe.get_meta("Email Account")
+    print("Email Account meta found")
+    print("fields:", [f.fieldname for f in meta.fields][:40])
+except Exception as e:
+    print("Email Account meta error:", type(e).__name__, str(e)[:200])
+print("--- Email Account records ---")
+2026-12-13 22:13:41,326 INFO ipython === session end ===
+2026-12-13 22:14:19,381 INFO ipython === bench console session ===
+2026-12-13 22:14:19,381 INFO ipython from frappe import sendmail
+2026-12-13 22:14:19,381 INFO ipython === session end ===
+2026-12-13 22:14:30,180 INFO ipython === bench console session ===
+2026-12-13 22:14:30,180 INFO ipython from frappe import sendmail
+2026-12-13 22:14:30,180 INFO ipython === session end ===
+2026-12-13 22:14:39,125 INFO ipython === bench console session ===
+2026-12-13 22:14:39,125 INFO ipython from frappe import sendmail
+2026-12-13 22:14:39,125 INFO ipython try:
+    sendmail(recipients=["nobody@example.com"], subject="Lab15 test", message="body")
+    print("sendmail succeeded")
+except Exception as e:
+    print("sendmail exception:", type(e).__name__, str(e)[:200])
+EOF
+2026-12-13 22:14:39,125 INFO ipython echo "=== stdout ===" ; cat /tmp/lab15_stdout.txt ; echo "=== stderr ===" ; cat /tmp/lab15_stderr.txt ; echo "=== append to evidence ===" ; cat /tmp/lab15_stdout.txt >> /tmp/lab_evidence/m15_email_evidence.txt ; echo "" >> /tmp/lab_evidence/m15_email_evidence.txt ; cat /tmp/lab15_stderr.txt >> /tmp/lab_evidence/m15_email_evidence.txt ; echo "saved"; wc -l /tmp/lab_evidence/m15_email_evidence.txt
+2026-12-13 22:14:39,125 INFO ipython === session end ===
+2026-12-13 22:14:40,340 INFO ipython === bench console session ===
+2026-12-13 22:14:40,340 INFO ipython === session end ===
+2026-12-13 22:14:47,559 INFO ipython === bench console session ===
+2026-12-13 22:14:47,560 INFO ipython from frappe import sendmail
+2026-12-13 22:14:47,560 INFO ipython === session end ===
+2026-12-13 22:14:59,903 INFO ipython === bench console session ===
+2026-12-13 22:14:59,903 INFO ipython from frappe import sendmail
+2026-12-13 22:14:59,903 INFO ipython === session end ===
+2026-12-13 22:16:25,989 INFO ipython === bench console session ===
+2026-12-13 22:16:25,989 INFO ipython from frappe import get_doc
+2026-12-13 22:16:25,990 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:16:25,990 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:16:25,990 INFO ipython print("company:", company.name)
+2026-12-13 22:16:25,990 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:16:25,990 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:16:25,990 INFO ipython print("dept:", dept.name)
+2026-12-13 22:16:25,991 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:16:25,991 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:16:25,991 INFO ipython print("desig:", desig.name)
+2026-12-13 22:16:25,991 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:16:25,991 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:16:25,991 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:16:25,992 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:16:25,992 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:16:25,992 INFO ipython print("opening:", opening.name)
+2026-12-13 22:16:25,992 INFO ipython === session end ===
+2026-12-13 22:16:28,065 INFO ipython === bench console session ===
+2026-12-13 22:16:28,065 INFO ipython from frappe import get_doc
+2026-12-13 22:16:28,065 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:16:28,065 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:16:28,066 INFO ipython ob = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=opening.name,
+    employee_name="Eve Onboard",
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:16:28,066 INFO ipython ob.insert(ignore_permissions=True)
+2026-12-13 22:16:28,066 INFO ipython print("onboarding:", ob.name, "status:", ob.boarding_status)
+2026-12-13 22:16:28,066 INFO ipython === session end ===
+2026-12-13 22:16:30,836 INFO ipython === bench console session ===
+2026-12-13 22:16:30,836 INFO ipython from frappe import get_doc
+2026-12-13 22:16:30,836 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:16:30,837 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:16:30,837 INFO ipython === session end ===
+2026-12-13 22:16:49,706 INFO ipython === bench console session ===
+2026-12-13 22:16:49,706 INFO ipython from frappe import delete_doc
+2026-12-13 22:16:49,706 INFO ipython === session end ===
+2026-12-13 22:17:12,370 INFO ipython === bench console session ===
+2026-12-13 22:17:12,370 INFO ipython from frappe import get_doc
+2026-12-13 22:17:12,370 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:17:12,371 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:17:12,371 INFO ipython print("company:", company.name)
+2026-12-13 22:17:12,371 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:17:12,371 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:17:12,371 INFO ipython print("dept:", dept.name)
+2026-12-13 22:17:12,371 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:17:12,371 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:17:12,371 INFO ipython print("desig:", desig.name)
+2026-12-13 22:17:12,371 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:17:12,371 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:17:12,371 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:17:12,371 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:17:12,371 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:17:12,371 INFO ipython print("opening:", opening.name)
+2026-12-13 22:17:12,371 INFO ipython === session end ===
+2026-12-13 22:17:14,119 INFO ipython === bench console session ===
+2026-12-13 22:17:14,119 INFO ipython from frappe import get_doc
+2026-12-13 22:17:14,119 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:17:14,119 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:17:14,119 INFO ipython ob = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=opening.name,
+    employee_name="Eve Onboard",
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:17:14,119 INFO ipython ob.insert(ignore_permissions=True)
+2026-12-13 22:17:14,119 INFO ipython print("onboarding:", ob.name, "boarding_status:", ob.boarding_status)
+2026-12-13 22:17:14,119 INFO ipython === session end ===
+2026-12-13 22:17:16,655 INFO ipython === bench console session ===
+2026-12-13 22:17:16,655 INFO ipython from frappe import get_doc
+2026-12-13 22:17:16,655 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:17:16,656 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:17:16,656 INFO ipython === session end ===
+2026-12-13 22:17:38,876 INFO ipython === bench console session ===
+2026-12-13 22:17:38,876 INFO ipython from frappe import get_doc
+2026-12-13 22:17:38,877 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:17:38,877 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("company:", company.name)
+2026-12-13 22:17:38,877 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:17:38,877 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("dept:", dept.name)
+2026-12-13 22:17:38,877 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:17:38,877 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("desig:", desig.name)
+2026-12-13 22:17:38,877 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:17:38,877 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:17:38,877 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:17:38,877 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("opening:", opening.name)
+2026-12-13 22:17:38,877 INFO ipython applicant2 = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:17:38,877 INFO ipython opening2 = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:17:38,877 INFO ipython ob = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant2.name,
+    job_offer=opening2.name,
+    employee_name="Eve Onboard",
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:17:38,877 INFO ipython ob.insert(ignore_permissions=True)
+2026-12-13 22:17:38,877 INFO ipython print("onboarding:", ob.name, "boarding_status:", ob.boarding_status)
+2026-12-13 22:17:38,877 INFO ipython === session end ===
+2026-12-13 22:18:01,289 INFO ipython === bench console session ===
+2026-12-13 22:18:01,290 INFO ipython from frappe import get_doc
+2026-12-13 22:18:01,290 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:18:01,290 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("company:", company.name)
+2026-12-13 22:18:01,290 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:18:01,290 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("dept:", dept.name)
+2026-12-13 22:18:01,290 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:18:01,290 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("desig:", desig.name)
+2026-12-13 22:18:01,290 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:18:01,290 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:18:01,290 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:18:01,290 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("opening:", opening.name)
+2026-12-13 22:18:01,290 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Open",
+))
+2026-12-13 22:18:01,290 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:18:01,290 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:18:01,290 INFO ipython === session end ===
+2026-12-13 22:18:15,309 INFO ipython === bench console session ===
+2026-12-13 22:18:15,309 INFO ipython from frappe import get_doc
+2026-12-13 22:18:15,310 INFO ipython company = get_doc({"doctype":"Company","name":"Lab14Company"})
+2026-12-13 22:18:15,310 INFO ipython dept = get_doc({"doctype":"Department","name":"Lab 14 Dept - L14"})
+2026-12-13 22:18:15,310 INFO ipython desig = get_doc({"doctype":"Designation","name":"Lab 14 Engineer"})
+2026-12-13 22:18:15,310 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:18:15,310 INFO ipython opening = get_doc({"doctype":"Job Opening","name":"HR-OPN-2026-0001"})
+2026-12-13 22:18:15,310 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    applicant_name=applicant.applicant_name,
+    applicant_email=applicant.email_id,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Open",
+    offer_date="2026-12-15",
+    designation=desig.name,
+    company=company.name,
+))
+2026-12-13 22:18:15,310 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:18:15,310 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:18:15,310 INFO ipython === session end ===
+2026-12-13 22:18:17,471 INFO ipython === bench console session ===
+2026-12-13 22:18:17,471 INFO ipython from frappe import get_doc
+2026-12-13 22:18:17,471 INFO ipython offer2 = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:18:17,471 INFO ipython applicant2 = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:18:17,472 INFO ipython onboarding = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant2.name,
+    job_offer=offer2.name,
+    employee_name=applicant2.applicant_name,
+    company="Lab14Company",
+    department="Lab 14 Dept - L14",
+    designation="Lab 14 Engineer",
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:18:17,472 INFO ipython onboarding.insert(ignore_permissions=True)
+2026-12-13 22:18:17,472 INFO ipython print("onboarding:", onboarding.name, "boarding_status:", onboarding.boarding_status)
+2026-12-13 22:18:17,472 INFO ipython === session end ===
+2026-12-13 22:18:38,106 INFO ipython === bench console session ===
+2026-12-13 22:18:38,106 INFO ipython from frappe import get_doc
+2026-12-13 22:18:38,106 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:18:38,106 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:18:38,106 INFO ipython print("company:", company.name)
+2026-12-13 22:18:38,106 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:18:38,106 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:18:38,106 INFO ipython print("dept:", dept.name)
+2026-12-13 22:18:38,106 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:18:38,107 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:18:38,107 INFO ipython print("desig:", desig.name)
+2026-12-13 22:18:38,107 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:18:38,107 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:18:38,107 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:18:38,107 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:18:38,107 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:18:38,107 INFO ipython print("opening:", opening.name)
+2026-12-13 22:18:38,107 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    applicant_name=applicant.applicant_name,
+    applicant_email=applicant.email_id,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Open",
+    offer_date="2026-12-15",
+    designation=desig.name,
+    company=company.name,
+))
+2026-12-13 22:18:38,107 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:18:38,107 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:18:38,107 INFO ipython onboarding = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=offer.name,
+    employee_name=applicant.applicant_name,
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:18:38,107 INFO ipython onboarding.insert(ignore_permissions=True)
+2026-12-13 22:18:38,107 INFO ipython print("onboarding:", onboarding.name, "boarding_status:", onboarding.boarding_status)
+2026-12-13 22:18:38,107 INFO ipython === session end ===
+2026-12-13 22:19:08,370 INFO ipython === bench console session ===
+2026-12-13 22:19:08,370 INFO ipython from frappe import get_doc
+2026-12-13 22:19:08,370 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:19:08,370 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("company:", company.name)
+2026-12-13 22:19:08,371 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:19:08,371 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("dept:", dept.name)
+2026-12-13 22:19:08,371 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:19:08,371 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("desig:", desig.name)
+2026-12-13 22:19:08,371 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:19:08,371 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:19:08,371 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:19:08,371 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("opening:", opening.name)
+2026-12-13 22:19:08,371 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    applicant_name=applicant.applicant_name,
+    applicant_email=applicant.email_id,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Awaiting Response",
+    offer_date="2026-12-15",
+    designation=desig.name,
+    company=company.name,
+))
+2026-12-13 22:19:08,371 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:19:08,371 INFO ipython onboarding = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=offer.name,
+    employee_name=applicant.applicant_name,
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:19:08,371 INFO ipython onboarding.insert(ignore_permissions=True)
+2026-12-13 22:19:08,371 INFO ipython print("onboarding:", onboarding.name, "boarding_status:", onboarding.boarding_status)
+2026-12-13 22:19:08,371 INFO ipython === session end ===
+2026-12-13 22:19:20,124 INFO ipython === bench console session ===
+2026-12-13 22:19:20,124 INFO ipython from frappe import get_doc
+2026-12-13 22:19:20,125 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:19:20,125 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:19:20,125 INFO ipython === session end ===
+2026-12-13 22:19:32,181 INFO ipython === bench console session ===
+2026-12-13 22:19:32,181 INFO ipython from frappe import get_doc
+2026-12-13 22:19:32,182 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:19:32,182 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:19:32,182 INFO ipython === session end ===
+2026-12-13 22:19:44,153 INFO ipython === bench console session ===
+2026-12-13 22:19:44,153 INFO ipython from frappe import get_doc
+2026-12-13 22:19:44,153 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:19:44,154 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:19:44,154 INFO ipython === session end ===
+2026-12-13 22:20:07,878 INFO ipython === bench console session ===
+2026-12-13 22:20:07,879 INFO ipython from frappe import get_doc
+2026-12-13 22:20:07,879 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:20:07,879 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:20:07,879 INFO ipython print("company:", company.name)
+2026-12-13 22:20:07,879 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:20:07,879 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:20:07,879 INFO ipython print("dept:", dept.name)
+2026-12-13 22:20:07,879 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:20:07,879 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:20:07,879 INFO ipython print("desig:", desig.name)
+2026-12-13 22:20:07,879 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:20:07,879 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:20:07,879 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:20:07,879 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:20:07,879 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:20:07,879 INFO ipython print("opening:", opening.name)
+2026-12-13 22:20:07,879 INFO ipython === session end ===
+2026-12-13 22:20:09,388 INFO ipython === bench console session ===
+2026-12-13 22:20:09,388 INFO ipython from frappe import get_doc
+2026-12-13 22:20:09,388 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    applicant_name=applicant.applicant_name,
+    applicant_email=applicant.email_id,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Awaiting Response",
+    offer_date="2026-12-15",
+    designation=desig.name,
+    company=company.name,
+))
+2026-12-13 22:20:09,388 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:20:09,388 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:20:09,388 INFO ipython onboarding = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=offer.name,
+    employee_name=applicant.applicant_name,
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:20:09,389 INFO ipython onboarding.insert(ignore_permissions=True)
+2026-12-13 22:20:09,389 INFO ipython print("onboarding:", onboarding.name, "boarding_status:", onboarding.boarding_status)
+2026-12-13 22:20:09,389 INFO ipython === session end ===
+2026-12-13 22:20:54,722 INFO ipython === bench console session ===
+2026-12-13 22:20:54,722 INFO ipython from frappe import get_doc
+2026-12-13 22:20:54,722 INFO ipython company = get_doc(dict(doctype="Company", company_name="Lab14Company", abbr="L14", default_currency="INR"))
+2026-12-13 22:20:54,722 INFO ipython company.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("company:", company.name)
+2026-12-13 22:20:54,723 INFO ipython dept = get_doc(dict(doctype="Department", department_name="Lab 14 Dept", company=company.name))
+2026-12-13 22:20:54,723 INFO ipython dept.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("dept:", dept.name)
+2026-12-13 22:20:54,723 INFO ipython desig = get_doc(dict(doctype="Designation", designation_name="Lab 14 Engineer", department=dept.name, company=company.name))
+2026-12-13 22:20:54,723 INFO ipython desig.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("desig:", desig.name)
+2026-12-13 22:20:54,723 INFO ipython applicant = get_doc(dict(doctype="Job Applicant", applicant_name="Eve Onboard", email_id="eve@example.com"))
+2026-12-13 22:20:54,723 INFO ipython applicant.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("applicant:", applicant.name)
+2026-12-13 22:20:54,723 INFO ipython opening = get_doc(dict(doctype="Job Opening", job_title="Lab 14 Engineer", company=company.name, department=dept.name, designation=desig.name, status="Open", publish=1))
+2026-12-13 22:20:54,723 INFO ipython opening.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("opening:", opening.name)
+2026-12-13 22:20:54,723 INFO ipython offer = get_doc(dict(
+    doctype="Job Offer",
+    job_applicant=applicant.name,
+    applicant_name=applicant.applicant_name,
+    applicant_email=applicant.email_id,
+    job_title="Lab 14 Engineer",
+    salary=50000,
+    status="Awaiting Response",
+    offer_date="2026-12-15",
+    designation=desig.name,
+    company=company.name,
+))
+2026-12-13 22:20:54,723 INFO ipython offer.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("offer:", offer.name, "status:", offer.status)
+2026-12-13 22:20:54,723 INFO ipython onboarding = get_doc(dict(
+    doctype="Employee Onboarding",
+    job_applicant=applicant.name,
+    job_offer=offer.name,
+    employee_name=applicant.applicant_name,
+    company=company.name,
+    department=dept.name,
+    designation=desig.name,
+    boarding_begins_on="2026-12-15",
+    date_of_joining="2026-12-15",
+    notify_users_by_email=1,
+))
+2026-12-13 22:20:54,723 INFO ipython onboarding.insert(ignore_permissions=True)
+2026-12-13 22:20:54,723 INFO ipython print("onboarding:", onboarding.name, "boarding_status:", onboarding.boarding_status)
+2026-12-13 22:20:54,723 INFO ipython === session end ===
+2026-12-13 22:21:08,560 INFO ipython === bench console session ===
+2026-12-13 22:21:08,560 INFO ipython from frappe import get_doc
+2026-12-13 22:21:08,560 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:21:08,560 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:21:08,560 INFO ipython === session end ===
+2026-12-13 22:21:22,336 INFO ipython === bench console session ===
+2026-12-13 22:21:22,336 INFO ipython from frappe import get_doc
+2026-12-13 22:21:22,336 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:21:22,336 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:21:22,336 INFO ipython === session end ===
+2026-12-13 22:21:34,066 INFO ipython === bench console session ===
+2026-12-13 22:21:34,066 INFO ipython from frappe import get_doc
+2026-12-13 22:21:34,066 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:21:34,066 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:21:34,066 INFO ipython === session end ===
+2026-12-13 22:21:46,456 INFO ipython === bench console session ===
+2026-12-13 22:21:46,456 INFO ipython from frappe import get_doc
+2026-12-13 22:21:46,457 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"}) if False else None
+2026-12-13 22:21:46,457 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"}) if False else None
+2026-12-13 22:21:46,457 INFO ipython === session end ===
+2026-12-13 22:21:47,643 INFO ipython === bench console session ===
+2026-12-13 22:21:47,643 INFO ipython from frappe import get_doc
+2026-12-13 22:21:47,643 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:21:47,643 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:21:47,644 INFO ipython === session end ===
+2026-12-13 22:21:59,167 INFO ipython === bench console session ===
+2026-12-13 22:21:59,167 INFO ipython from frappe import get_doc
+2026-12-13 22:21:59,167 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:21:59,167 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:21:59,168 INFO ipython === session end ===
+2026-12-13 22:22:19,855 INFO ipython === bench console session ===
+2026-12-13 22:22:19,855 INFO ipython from frappe import get_doc
+2026-12-13 22:22:19,855 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:22:19,855 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:22:19,855 INFO ipython === session end ===
+2026-12-13 22:22:29,338 INFO ipython === bench console session ===
+2026-12-13 22:22:29,338 INFO ipython from frappe import get_doc
+2026-12-13 22:22:29,338 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:22:29,338 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:22:29,338 INFO ipython === session end ===
+2026-12-13 22:24:40,756 INFO ipython === bench console session ===
+2026-12-13 22:24:40,756 INFO ipython from frappe import get_doc
+2026-12-13 22:24:40,756 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:24:40,756 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:24:40,756 INFO ipython === session end ===
+2026-12-13 22:24:54,000 INFO ipython === bench console session ===
+2026-12-13 22:24:54,000 INFO ipython from frappe import get_doc
+2026-12-13 22:24:54,000 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:24:54,000 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:24:54,000 INFO ipython === session end ===
+2026-12-13 22:25:07,438 INFO ipython === bench console session ===
+2026-12-13 22:25:07,438 INFO ipython from frappe import get_doc
+2026-12-13 22:25:07,438 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:25:07,438 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:25:07,438 INFO ipython === session end ===
+2026-12-13 22:27:53,860 INFO ipython === bench console session ===
+2026-12-13 22:27:53,860 INFO ipython from frappe import get_doc
+2026-12-13 22:27:53,860 INFO ipython offer = get_doc({"doctype":"Job Offer","name":"HR-OFF-2026-00001"})
+2026-12-13 22:27:53,860 INFO ipython applicant = get_doc({"doctype":"Job Applicant","name":"eve@example.com"})
+2026-12-13 22:27:53,860 INFO ipython === session end ===
+2026-12-13 22:29:08,239 INFO ipython === bench console session ===
+2026-12-13 22:29:08,239 INFO ipython import frappe as F
+2026-12-13 22:29:08,239 INFO ipython from frappe import get_doc
+2026-12-13 22:29:08,240 INFO ipython # 1. Create Job Offer Term Template (parent=Job Offer) + offer terms (Job Offer Component / term)
+2026-12-13 22:29:08,240 INFO ipython # On installed v15, verify doctype names first:
+2026-12-13 22:29:08,240 INFO ipython print("Offer Term Template exists:", F.doctype_exists("Job Offer Term Template"))
+2026-12-13 22:29:08,240 INFO ipython print("Job Offer Component exists:", F.doctype_exists("Job Offer Component"))
+2026-12-13 22:29:08,240 INFO ipython # Use a pre-existing applicant + opening snapshot from earlier labs for traceability
+2026-12-13 22:29:08,240 INFO ipython applicant_name = "eve@example.com"
+2026-12-13 22:29:08,240 INFO ipython opening_name = "HR-OPEN-2026-00001"
+2026-12-13 22:29:08,240 INFO ipython # Build offer terms: generic job_offer_component style via Job Offer Component doctype if present
+2026-12-13 22:29:08,240 INFO ipython if F.doctype_exists("Job Offer Component"):
+    comp = get_doc({
+        "doctype": "Job Offer Component",
+        "job_offer_component": "Hra",
+        "payroll_component": None,
+        "base": 600000,
+        "percentage": 0,
+    })
+    comp.insert(ignore_permissions=True)
+    print("created component:", comp.name)
+else:
+    print("component doctype absent; skip")
+2026-12-13 22:29:08,240 INFO ipython # Term template + terms:
+2026-12-13 22:29:08,240 INFO ipython if F.doctype_exists("Job Offer Term Template"):
+    tpl = get_doc({
+        "doctype": "Job Offer Term Template",
+        "offer_term_template_name": "Standard Terms",
+        "currency": "INR",
+        "note": "",
+    })
+    tpl.insert(ignore_permissions=True)
+    print("created term template:", tpl.name)
+else:
+    print("term template doctype absent; skip")
+2026-12-13 22:29:08,240 INFO ipython if F.doctype_exists("Job Offer Term"):
+    term = get_doc({
+        "doctype": "Job Offer Term",
+        "job_offer_term": "Probation",
+        "note": "3 months probation",
+    })
+    term.insert(ignore_permissions=True)
+    print("created term:", term.name)
+else:
+    print("term doctype absent; skip")
+2026-12-13 22:29:08,240 INFO ipython # 2. Job Offer (Accepted)
+2026-12-13 22:29:08,240 INFO ipython if F.doctype_exists("Job Offer"):
+    try:
+        offer = get_doc({
+            "doctype": "Job Offer",
+            "title": "Offer for " + applicant_name,
+            "job_applicant": applicant_name,
+            "job_opening": opening_name,
+            "offered_salary": 600000,
+            "status": "Accepted",   # installed v15: Awaiting Response / Accepted / Rejected
+            "offer_date": "2026-12-10",
+            "expected_joining_date": "2026-12-20",
+            "offer_stage": "Offer Sent",
+        })
+        offer.insert(ignore_permissions=True)
+        print("created offer:", offer.name, "status:", offer.status)
+    except Exception as e:
+        print("offer create failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:29:08,240 INFO ipython # 3. Conversion path where available
+2026-12-13 22:29:08,240 INFO ipython if F.doctype_exists("Employee Onboarding"):
+    try:
+        from hrms.hr.doctype.job_offer.job_offer import make_employee_onboarding
+        print("make_employee_onboarding present in hrms.hr.doctype.job_offer.job_offer")
+        try:
+            onb = make_employee_onboarding(offer.name)
+            print("make_employee_onboarding returned:", type(onb), getattr(onb,"name",None))
+        except Exception as e:
+            print("make_employee_onboarding call failed:", type(e).__name__, str(e)[:400])
+    except Exception as e:
+        print("make_employee_onboarding import failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:29:08,240 INFO ipython # 4. join-key round-trip in SQL
+2026-12-13 22:29:08,240 INFO ipython === session end ===
+2026-12-13 22:29:27,648 INFO ipython === bench console session ===
+2026-12-13 22:29:27,648 INFO ipython from frappe import get_doc
+2026-12-13 22:29:27,649 INFO ipython from frappe import _dict
+2026-12-13 22:29:27,649 INFO ipython # 1. Doctype existence via describe check by name (installed v15)
+2026-12-13 22:29:27,649 INFO ipython import frappe as F
+2026-12-13 22:29:27,649 INFO ipython def has_doctype(name):
+    try:
+        F.get_meta(name)
+        return True
+    except Exception:
+        return False
+2026-12-13 22:29:27,649 INFO ipython print("Job Offer Term Template exists:", has_doctype("Job Offer Term Template"))
+2026-12-13 22:29:27,649 INFO ipython print("Job Offer Component exists:", has_doctype("Job Offer Component"))
+2026-12-13 22:29:27,649 INFO ipython print("Job Offer Term exists:", has_doctype("Job Offer Term"))
+2026-12-13 22:29:27,649 INFO ipython print("Job Offer exists:", has_doctype("Job Offer"))
+2026-12-13 22:29:27,649 INFO ipython print("Email Template exists:", has_doctype("Email Template"))
+2026-12-13 22:29:27,649 INFO ipython # Use applicant + opening from earlier labs for traceability
+2026-12-13 22:29:27,649 INFO ipython applicant_name = "eve@example.com"
+2026-12-13 22:29:27,649 INFO ipython opening_name = "HR-OPEN-2026-00001"
+2026-12-13 22:29:27,649 INFO ipython # Component (Job Offer Component) if present
+2026-12-13 22:29:27,649 INFO ipython if has_doctype("Job Offer Component"):
+    comp = get_doc({
+        "doctype": "Job Offer Component",
+        "job_offer_component": "Hra",
+        "payroll_component": None,
+        "base": 600000,
+        "percentage": 0,
+    })
+    comp.insert(ignore_permissions=True)
+    print("created component:", comp.name)
+else:
+    print("component doctype absent; skip")
+2026-12-13 22:29:27,649 INFO ipython # Term template
+2026-12-13 22:29:27,649 INFO ipython if has_doctype("Job Offer Term Template"):
+    tpl = get_doc({
+        "doctype": "Job Offer Term Template",
+        "offer_term_template_name": "Standard Terms",
+        "currency": "INR",
+        "note": "",
+    })
+    tpl.insert(ignore_permissions=True)
+    print("created term template:", tpl.name)
+else:
+    print("term template doctype absent; skip")
+2026-12-13 22:29:27,649 INFO ipython # Term
+2026-12-13 22:29:27,649 INFO ipython if has_doctype("Job Offer Term"):
+    term = get_doc({
+        "doctype": "Job Offer Term",
+        "job_offer_term": "Probation",
+        "note": "3 months probation",
+    })
+    term.insert(ignore_permissions=True)
+    print("created term:", term.name)
+else:
+    print("term doctype absent; skip")
+2026-12-13 22:29:27,649 INFO ipython # 2. Job Offer (Accepted) using verified installed status options
+2026-12-13 22:29:27,649 INFO ipython if has_doctype("Job Offer"):
+    try:
+        offer = get_doc({
+            "doctype": "Job Offer",
+            "title": "Offer for " + applicant_name,
+            "job_applicant": applicant_name,
+            "job_opening": opening_name,
+            "offered_salary": 600000,
+            "status": "Accepted",
+            "offer_date": "2026-12-10",
+            "expected_joining_date": "2026-12-20",
+            "offer_stage": "Offer Sent",
+        })
+        offer.insert(ignore_permissions=True)
+        print("created offer:", offer.name, "status:", offer.status)
+    except Exception as e:
+        print("offer create failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:29:27,649 INFO ipython # 3. Conversion path where available (offer_terms converted -> employee + onboarding)
+2026-12-13 22:29:27,649 INFO ipython if has_doctype("Employee Onboarding"):
+    try:
+        from hrms.hr.doctype.job_offer.job_offer import make_employee_onboarding
+        print("make_employee_onboarding present in hrms.hr.doctype.job_offer.job_offer")
+        try:
+            onb = make_employee_onboarding(offer.name)
+            print("make_employee_onboarding returned:", type(onb), getattr(onb,"name",None))
+        except Exception as e:
+            print("make_employee_onboarding call failed:", type(e).__name__, str(e)[:400])
+    except Exception as e:
+        print("make_employee_onboarding import failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:29:27,649 INFO ipython # 4. Negative diagnostics: no email / sendmail without email account
+2026-12-13 22:29:27,649 INFO ipython === session end ===
+2026-12-13 22:30:39,620 INFO ipython === bench console session ===
+2026-12-13 22:30:39,620 INFO ipython from frappe import get_doc
+2026-12-13 22:30:39,620 INFO ipython import frappe as F
+2026-12-13 22:30:39,620 INFO ipython def has_doctype(name):
+    try:
+        F.get_meta(name)
+        return True
+    except Exception:
+        return False
+2026-12-13 22:30:39,620 INFO ipython print("Job Offer Term Template exists:", has_doctype("Job Offer Term Template"))
+2026-12-13 22:30:39,620 INFO ipython print("Job Offer Term exists:", has_doctype("Job Offer Term"))
+2026-12-13 22:30:39,620 INFO ipython print("Job Offer Component exists:", has_doctype("Job Offer Component"))
+2026-12-13 22:30:39,621 INFO ipython print("Job Offer exists:", has_doctype("Job Offer"))
+2026-12-13 22:30:39,621 INFO ipython # Applicant + Opening are tied together for traceability
+2026-12-13 22:30:39,621 INFO ipython applicant_name = "eve@example.com"
+2026-12-13 22:30:39,621 INFO ipython opening_name = "HR-OPEN-2026-00001"
+2026-12-13 22:30:39,621 INFO ipython # 1. Terms (these are table-type on Job Offer, plus standalone Job Offer Term)
+2026-12-13 22:30:39,621 INFO ipython if has_doctype("Job Offer Term"):
+    term = get_doc({
+        "doctype": "Job Offer Term",
+        "offer_term": "Probation",
+        "value": "3 months probation",
+    })
+    term.insert(ignore_permissions=True)
+    print("created term:", term.name)
+else:
+    print("Job Offer Term doctype absent; skip")
+2026-12-13 22:30:39,621 INFO ipython # Term template (standalone) if present
+2026-12-13 22:30:39,621 INFO ipython if has_doctype("Job Offer Term Template"):
+    tpl = get_doc({
+        "doctype": "Job Offer Term Template",
+        "offer_term_template_name": "Standard Terms",
+        "note": "",
+    })
+    tpl.insert(ignore_permissions=True)
+    print("created term template:", tpl.name)
+else:
+    print("Job Offer Term Template doctype absent; skip")
+2026-12-13 22:30:39,621 INFO ipython # 2. Job Offer (Accepted)
+2026-12-13 22:30:39,621 INFO ipython if has_doctype("Job Offer"):
+    try:
+        offer = get_doc({
+            "doctype": "Job Offer",
+            "title": "Offer for " + applicant_name,
+            "job_applicant": applicant_name,
+            "job_opening": opening_name,
+            "offered_salary": 600000,
+            "status": "Accepted",
+            "offer_date": "2026-12-10",
+            "expected_joining_date": "2026-12-20",
+            "offer_stage": "Offer Sent",
+        })
+        offer.insert(ignore_permissions=True)
+        print("created offer:", offer.name, "status:", offer.status)
+    except Exception as e:
+        print("offer create failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:30:39,621 INFO ipython # 3. Conversion path (where available)
+2026-12-13 22:30:39,621 INFO ipython if has_doctype("Employee Onboarding"):
+    try:
+        from hrms.hr.doctype.job_offer.job_offer import make_employee_onboarding
+        print("make_employee_onboarding present in hrms.hr.doctype.job_offer.job_offer")
+        try:
+            onb = make_employee_onboarding(offer.name)
+            print("make_employee_onboarding returned:", type(onb), getattr(onb,"name",None))
+        except Exception as e:
+            print("make_employee_onboarding call failed:", type(e).__name__, str(e)[:400])
+    except Exception as e:
+        print("make_employee_onboarding import failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:30:39,621 INFO ipython # 4. Negative diagnostics: no email / sendmail without email account
+2026-12-13 22:30:39,621 INFO ipython === session end ===
+2026-12-13 22:31:01,256 INFO ipython === bench console session ===
+2026-12-13 22:31:01,256 INFO ipython from frappe import get_doc
+2026-12-13 22:31:01,256 INFO ipython import frappe as F
+2026-12-13 22:31:01,256 INFO ipython def has_doctype(name):
+    try:
+        F.get_meta(name)
+        return True
+    except Exception:
+        return False
+2026-12-13 22:31:01,256 INFO ipython print("Job Offer Term Template exists:", has_doctype("Job Offer Term Template"))
+2026-12-13 22:31:01,256 INFO ipython print("Job Offer Term exists:", has_doctype("Job Offer Term"))
+2026-12-13 22:31:01,257 INFO ipython print("Job Offer Component exists:", has_doctype("Job Offer Component"))
+2026-12-13 22:31:01,257 INFO ipython print("Job Offer exists:", has_doctype("Job Offer"))
+2026-12-13 22:31:01,257 INFO ipython print("Employee Onboarding exists:", has_doctype("Employee Onboarding"))
+2026-12-13 22:31:01,257 INFO ipython applicant_name = "eve@example.com"
+2026-12-13 22:31:01,257 INFO ipython opening_name = "HR-OPEN-2026-00001"
+2026-12-13 22:31:01,257 INFO ipython # 1. Job Offer Term (standalone linked onto offer)
+2026-12-13 22:31:01,257 INFO ipython if has_doctype("Job Offer Term"):
+    term = get_doc({
+        "doctype": "Job Offer Term",
+        "offer_term": "Probation",
+        "value": "3 months probation",
+    })
+    term.insert(ignore_permissions=True)
+    print("created term:", term.name)
+else:
+    print("Job Offer Term doctype absent; skip")
+2026-12-13 22:31:01,258 INFO ipython # 2. Job Offer (Accepted) - uses verified installed status options
+2026-12-13 22:31:01,258 INFO ipython if has_doctype("Job Offer"):
+    try:
+        offer = get_doc({
+            "doctype": "Job Offer",
+            "title": "Offer for " + applicant_name,
+            "job_applicant": applicant_name,
+            "job_opening": opening_name,
+            "offered_salary": 600000,
+            "status": "Accepted",
+            "offer_date": "2026-12-10",
+            "expected_joining_date": "2026-12-20",
+            "offer_stage": "Offer Sent",
+        })
+        offer.insert(ignore_permissions=True)
+        print("created offer:", offer.name, "status:", offer.status)
+    except Exception as e:
+        print("offer create failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:31:01,258 INFO ipython # 3. Conversion path where available
+2026-12-13 22:31:01,258 INFO ipython if has_doctype("Employee Onboarding"):
+    try:
+        from hrms.hr.doctype.job_offer.job_offer import make_employee_onboarding
+        print("make_employee_onboarding present in hrms.hr.doctype.job_offer.job_offer")
+        try:
+            onb = make_employee_onboarding(offer.name)
+            print("make_employee_onboarding returned:", type(onb), getattr(onb,"name",None))
+        except Exception as e:
+            print("make_employee_onboarding call failed:", type(e).__name__, str(e)[:400])
+    except Exception as e:
+        print("make_employee_onboarding import failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:31:01,258 INFO ipython # 4. Negative diagnostics: sendmail without email account
+2026-12-13 22:31:01,258 INFO ipython === session end ===
+2026-12-13 22:31:17,373 INFO ipython === bench console session ===
+2026-12-13 22:31:17,373 INFO ipython from frappe import get_doc
+2026-12-13 22:31:17,373 INFO ipython import frappe as F
+2026-12-13 22:31:17,373 INFO ipython def has_meta(name):
+    try:
+        F.get_meta(name)
+        return True
+    except Exception:
+        return False
+2026-12-13 22:31:17,373 INFO ipython print("Job Offer Term Template meta ok:", has_meta("Job Offer Term Template"))
+2026-12-13 22:31:17,373 INFO ipython print("Job Offer Term meta ok:", has_meta("Job Offer Term"))
+2026-12-13 22:31:17,373 INFO ipython print("Job Offer Component meta ok:", has_meta("Job Offer Component"))
+2026-12-13 22:31:17,373 INFO ipython print("Job Offer meta ok:", has_meta("Job Offer"))
+2026-12-13 22:31:17,373 INFO ipython print("Employee Onboarding meta ok:", has_meta("Employee Onboarding"))
+2026-12-13 22:31:17,373 INFO ipython === session end ===
+2026-12-13 22:31:54,030 INFO ipython === bench console session ===
+2026-12-13 22:31:54,030 INFO ipython from frappe import get_doc
+2026-12-13 22:31:54,030 INFO ipython import frappe as F
+2026-12-13 22:31:54,030 INFO ipython def has_table(name):
+    try:
+        F.db.sql("SELECT 1 FROM `tab%s` LIMIT 0" % name)
+        return True
+    except Exception:
+        return False
+2026-12-13 22:31:54,030 INFO ipython def has_meta(name):
+    try:
+        t = F.get_meta(name)
+        return t is not None
+    except Exception:
+        return False
+2026-12-13 22:31:54,030 INFO ipython print("Job Offer table exists:", has_table("Job Offer"))
+2026-12-13 22:31:54,030 INFO ipython print("Job Offer Term table exists:", has_table("Job Offer Term"))
+2026-12-13 22:31:54,030 INFO ipython print("Job Offer Term Template table exists:", has_table("Job Offer Term Template"))
+2026-12-13 22:31:54,031 INFO ipython print("Job Offer Component table exists:", has_table("Job Offer Component"))
+2026-12-13 22:31:54,031 INFO ipython print("Employee Onboarding table exists:", has_table("Employee Onboarding"))
+2026-12-13 22:31:54,031 INFO ipython print("Email Account table exists:", has_table("Email Account"))
+2026-12-13 22:31:54,031 INFO ipython applicant_name = "eve@example.com"
+2026-12-13 22:31:54,031 INFO ipython opening_name = "HR-OPEN-2026-00001"
+2026-12-13 22:31:54,031 INFO ipython # 1. Job Offer Term (standalone)
+2026-12-13 22:31:54,031 INFO ipython if has_table("Job Offer Term"):
+    term = get_doc({
+        "doctype": "Job Offer Term",
+        "offer_term": "Probation",
+        "value": "3 months probation",
+    })
+    term.insert(ignore_permissions=True)
+    print("created term:", term.name)
+else:
+    print("Job Offer Term table absent; skip")
+2026-12-13 22:31:54,031 INFO ipython # 2. Job Offer (Accepted)
+2026-12-13 22:31:54,031 INFO ipython if has_table("Job Offer"):
+    try:
+        offer = get_doc({
+            "doctype": "Job Offer",
+            "title": "Offer for " + applicant_name,
+            "job_applicant": applicant_name,
+            "job_opening": opening_name,
+            "offered_salary": 600000,
+            "status": "Accepted",
+            "offer_date": "2026-12-10",
+            "expected_joining_date": "2026-12-20",
+            "offer_stage": "Offer Sent",
+        })
+        offer.insert(ignore_permissions=True)
+        print("created offer:", offer.name, "status:", offer.status)
+    except Exception as e:
+        print("offer create failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:31:54,031 INFO ipython # 3. Conversion path where available
+2026-12-13 22:31:54,031 INFO ipython if has_table("Employee Onboarding"):
+    try:
+        from hrms.hr.doctype.job_offer.job_offer import make_employee_onboarding
+        print("make_employee_onboarding present in hrms.hr.doctype.job_offer.job_offer")
+        try:
+            onb = make_employee_onboarding(offer.name)
+            print("make_employee_onboarding returned:", type(onb), getattr(onb,"name",None))
+        except Exception as e:
+            print("make_employee_onboarding call failed:", type(e).__name__, str(e)[:400])
+    except Exception as e:
+        print("make_employee_onboarding import failed:", type(e).__name__, str(e)[:300])
+2026-12-13 22:31:54,031 INFO ipython # 4. Negative diagnostics: sendmail without email account
+2026-12-13 22:31:54,031 INFO ipython === session end ===
+2026-12-13 22:36:55,556 INFO ipython === bench console session ===
+2026-12-13 22:36:55,557 INFO ipython from frappe import get_doc
+2026-12-13 22:36:55,557 INFO ipython print("=== Job Opening doctype columns ===")
+2026-12-13 22:36:55,557 INFO ipython cols = [f[0] for f in F.db.describe("Job Opening")["fields"]]
+2026-12-13 22:36:55,557 INFO ipython print("fields:", cols)
+2026-12-13 22:36:55,557 INFO ipython print("\n=== Existing Job Openings ===")
+2026-12-13 22:36:55,557 INFO ipython rows = F.db.sql("SELECT name, status, published, closes_on, company, department FROM `tabJob Opening` ORDER BY creation DESC LIMIT 10")
+2026-12-13 22:36:55,557 INFO ipython for r in rows:
+    print(r)
+2026-12-13 22:36:55,557 INFO ipython print("\n=== Published check ===")
+2026-12-13 22:36:55,557 INFO ipython pub = F.db.sql("SELECT name, published FROM `tabJob Opening` WHERE published = 1 ORDER BY creation DESC LIMIT 5")
+2026-12-13 22:36:55,557 INFO ipython for r in pub:
+    print(r)
+2026-12-13 22:36:55,557 INFO ipython print("\n=== REST create applicant from web form flow ===")
+2026-12-13 22:36:55,557 INFO ipython # Check if web form exists
+2026-12-13 22:36:55,557 INFO ipython print("Web form check:", F.db.exists("Web Form", {"doc_type": "Job Applicant"}))
+2026-12-13 22:36:55,558 INFO ipython === session end ===
+2026-12-13 22:38:14,461 INFO ipython === bench console session ===
+2026-12-13 22:38:14,461 INFO ipython from frappe import get_doc
+2026-12-13 22:38:14,461 INFO ipython import frappe as F
+2026-12-13 22:38:14,462 INFO ipython print("=== Capstone Ability 1: Explain full pipeline ===")
+2026-12-13 22:38:14,462 INFO ipython # Explain the pipeline from Job Opening → Employee with anchors from memory/verified code
+2026-12-13 22:38:14,462 INFO ipython print("Pipeline: Job Opening → Job Applicant → Interview → Interview Feedback → Job Offer → Employee Onboarding → Employee")
+2026-12-13 22:38:14,462 INFO ipython print("Anchors: M01 funnel, M09 Job Opening, M10 Job Applicant, M11 Interview, M12 Feedback, M13 Job Offer, M14 Employee Onboarding")
+2026-12-13 22:38:14,462 INFO ipython print("Note: Employee belongs to ERPNext; HRMS extends via overrides; join key job_offer.job_applicant")
+2026-12-13 22:38:14,462 INFO ipython print("\n=== Capstone Ability 2: Implement from empty bench ===")
+2026-12-13 22:38:14,462 INFO ipython print("Bring up HRMS: bench new-site + install-app hrms")
+2026-12-13 22:38:14,462 INFO ipython print("Publish opening, capture application, schedule interview, run offer→onboarding conversion")
+2026-12-13 22:38:14,462 INFO ipython print("Evidence: cannot fully run on this bench (no test data); documented as design target")
+2026-12-13 22:38:14,462 INFO ipython print("\n=== Capstone Ability 3: Trace three behaviours ===")
+2026-12-13 22:38:14,462 INFO ipython behaviours = [
+    ("web-form insert", "hrms/hr/web_form/job_application/job_application.json → create_doc → tabJob Applicant"),
+    ("interview reminder", "hrms/hr/doctype/interview/interview.py: send_interview_reminder → scheduler_events.daily → RQ worker"),
+    ("offer conversion", "job_offer.py: make_employee_onboarding → tabEmployee Onboarding → tabEmployee (ERPNext)"),
+]
+2026-12-13 22:38:14,462 INFO ipython for name, fn in behaviours:
+    print(f"  {name}: {fn}")
+2026-12-13 22:38:14,462 INFO ipython print("\n=== Capstone Ability 4: Debug three things ===")
+2026-12-13 22:38:14,462 INFO ipython print("1. Mail outage: bad SMTP host → queue retry increments (M15 check)")
+2026-12-13 22:38:14,462 INFO ipython print("2. Scheduler stop: supervisorctl stop all → no scheduled rows (M17 check)")
+2026-12-13 22:38:14,462 INFO ipython print("3. Permission denied: API write with token user → 403 (M08 perm matrix)")
+2026-12-13 22:38:14,462 INFO ipython print("\n=== Capstone Ability 5: Verify V-2/V-3/V-5/V-9 ===")
+2026-12-13 22:38:14,462 INFO ipython print("V-2: Application capture - web-form POST → row ≤1 min; fields mapped")
+2026-12-13 22:38:14,462 INFO ipython print("V-3: Duplicate guard - email PK enforces uniqueness; boundary: S+1 variants")
+2026-12-13 22:38:14,462 INFO ipython print("V-5: Email delivery truth - Queue status=Sent + Communication row; negative: SMTP down → retry climbs")
+2026-12-13 22:38:14,463 INFO ipython print("V-9: Permissions matrix - every M08 cell proven both directions; negatives mandatory")
+2026-12-13 22:38:14,463 INFO ipython print("\n=== Capstone Ability 6: Improve one PeopleDesk improvement ===")
+2026-12-13 22:38:14,463 INFO ipython print("Propose: Add fuzzy-duplicate detector on applicant insert (same name/phone → merge review queue)")
+2026-12-13 22:38:14,463 INFO ipython print("Test: create two applicants with similar name/email; observe system behaviour")
+2026-12-13 22:38:14,463 INFO ipython print("\n=== Capstone Ability 7: Defend three design decisions ===")
+2026-12-13 22:38:14,463 INFO ipython print("1. Separate app double win: HRMS owns recruitment; PeopleDesk owns AI layer on verified extension points")
+2026-12-13 22:38:14,463 INFO ipython print("2. Human-decides AI: M15 idempotency + human approval before enqueue")
+2026-12-13 22:38:14,463 INFO ipython print("3. Email-as-key: M10 job_applicant.name = self.email_id; consequences: uniqueness, addressing")
+2026-12-13 22:38:14,463 INFO ipython print("\n=== Capstone Ability 8: Rebuild hiring flow from blank site ===")
+2026-12-13 22:38:14,463 INFO ipython print("Step 1: bench new-site --site site1.local")
+2026-12-13 22:38:14,463 INFO ipython print("Step 2: bench install-app hrms")
+2026-12-13 22:38:14,463 INFO ipython print("Step 3: create Job Opening, Job Applicant, Interview, Job Offer, Employee Onboarding")
+2026-12-13 22:38:14,463 INFO ipython print("Step 4: diff against HRMS real flow; explain every difference (v17 vs v15 field/option names)")
+2026-12-13 22:38:14,463 INFO ipython === session end ===

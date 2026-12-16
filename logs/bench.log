@@ -1,0 +1,860 @@
+2026-12-13 19:47:24,398 DEBUG cd /home/manju/frappe-bench && uv venv env --seed --python python3
+2026-12-13 19:47:28,185 LOG Getting frappe
+2026-12-13 19:47:28,185 DEBUG cd /home/manju/frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2026-12-13 19:47:56,887 LOG Installing frappe
+2026-12-13 19:47:56,888 DEBUG cd /home/manju/frappe-bench && uv pip install --quiet -e /home/manju/frappe-bench/apps/frappe  --python /home/manju/frappe-bench/env/bin/python
+2026-12-13 19:51:16,578 DEBUG cd /home/manju/frappe-bench/apps/frappe && yarn install --check-files
+2026-12-13 19:55:02,995 ERROR There was a problem while creating /home/manju/frappe-bench
+2026-12-13 19:55:02,995 WARNING /home/manju/.local/bin/bench init --frappe-branch version-15 /home/manju/frappe-bench executed with exit code 1
+2026-12-13 19:58:05,211 INFO /home/manju/.local/bin/bench version
+2026-12-13 19:58:26,883 INFO /home/manju/.local/bin/bench get-app --branch version-15 https://github.com/frappe/hrms.git
+2026-12-13 19:58:26,891 LOG Getting hrms
+2026-12-13 19:58:26,892 DEBUG cd ./apps && git clone https://github.com/frappe/hrms.git --branch version-15 --depth 1 --origin upstream
+2026-12-13 19:58:40,596 LOG Installing hrms
+2026-12-13 19:58:40,597 DEBUG cd /home/manju/frappe-bench && uv pip install --quiet -e /home/manju/frappe-bench/apps/hrms  --python /home/manju/frappe-bench/env/bin/python
+2026-12-13 19:58:46,824 DEBUG cd /home/manju/frappe-bench/apps/hrms && yarn install --check-files
+2026-12-13 20:06:10,572 DEBUG bench build --app hrms
+2026-12-13 20:06:10,732 INFO /home/manju/.local/bin/bench build --app hrms
+2026-12-13 20:06:37,808 DEBUG cd /home/manju/frappe-bench && sudo supervisorctl restart frappe:
+2026-12-13 20:06:37,963 WARNING cd /home/manju/frappe-bench && sudo supervisorctl restart frappe: executed with exit code 2
+2026-12-13 20:06:37,963 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2026-12-13 20:07:08,381 INFO /home/manju/.local/bin/bench new-site site1.local --mariadb-root-password rootpass --admin-password admin --no-mariadb-socket
+2026-12-13 20:07:43,747 INFO /home/manju/.local/bin/bench --site site1.local install-app hrms
+2026-12-13 20:08:58,340 INFO /home/manju/.local/bin/bench get-app --branch version-15 https://github.com/frappe/erpnext.git
+2026-12-13 20:08:58,348 LOG Getting erpnext
+2026-12-13 20:08:58,348 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-15 --depth 1 --origin upstream
+2026-12-13 20:09:35,322 INFO /home/manju/.local/bin/bench --site site1.local execute frappe.get_installed_apps
+2026-12-13 20:09:55,184 LOG Installing erpnext
+2026-12-13 20:09:55,185 DEBUG cd /home/manju/frappe-bench && uv pip install --quiet -e /home/manju/frappe-bench/apps/erpnext  --python /home/manju/frappe-bench/env/bin/python
+2026-12-13 20:22:54,420 DEBUG cd /home/manju/frappe-bench/apps/erpnext && yarn install --check-files
+2026-12-13 20:22:55,522 DEBUG bench build --app erpnext
+2026-12-13 20:22:55,664 INFO /home/manju/.local/bin/bench build --app erpnext
+2026-12-13 20:23:02,250 DEBUG cd /home/manju/frappe-bench && sudo supervisorctl restart frappe:
+2026-12-13 20:23:02,339 WARNING cd /home/manju/frappe-bench && sudo supervisorctl restart frappe: executed with exit code 2
+2026-12-13 20:23:02,339 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2026-12-13 20:27:45,144 INFO /home/manju/.local/bin/bench --version
+2026-12-13 20:27:50,214 INFO /home/manju/.local/bin/bench --site site1.local execute frappe.get_installed_apps
+2026-12-13 20:27:56,489 INFO /home/manju/.local/bin/bench --site site1.local install-app erpnext
+2026-12-13 20:28:32,082 INFO /home/manju/.local/bin/bench --site site1.local install-app hrms
+2026-12-13 20:29:23,215 INFO /home/manju/.local/bin/bench --site site1.local install-app erpnext
+2026-12-13 20:29:23,906 INFO /home/manju/.local/bin/bench --site site1.local install-app hrms
+2026-12-13 20:29:49,173 INFO /home/manju/.local/bin/bench --site site1.local execute frappe.get_installed_apps
+2026-12-13 20:29:54,375 INFO /home/manju/.local/bin/bench build
+2026-12-13 20:30:38,605 INFO /home/manju/.local/bin/bench start
+2026-12-13 20:31:05,265 INFO /home/manju/.local/bin/bench start
+2026-12-13 20:35:58,649 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench start
+2026-12-13 20:36:24,632 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench start --verbose
+2026-12-13 20:36:24,637 WARNING /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench start --verbose executed with exit code 2
+2026-12-13 20:37:11,544 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench start
+2026-12-13 20:37:50,010 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench serve --help
+2026-12-13 20:37:50,365 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench serve --port 8000
+2026-12-13 20:39:53,703 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench serve --port 8000
+2026-12-13 20:41:39,632 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_installed_apps
+2026-12-13 20:41:39,978 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks('hrms')
+2026-12-13 20:41:50,482 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks('hrms')
+2026-12-13 20:45:12,073 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local get-config desk_settings
+2026-12-13 20:45:12,317 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local get-config host_name
+2026-12-13 20:45:19,185 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local show-config
+2026-12-13 20:45:19,528 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local set-config --help
+2026-12-13 20:45:19,756 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --help
+2026-12-13 20:45:26,849 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all('Workspace', fields=['title','module'], filters={'module':'HR'})
+2026-12-13 20:45:33,858 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_all('Workspace', fields=['title','module'], filters={'module':'HR'}))
+2026-12-13 20:45:41,808 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_installed_apps())
+2026-12-13 20:45:42,134 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute h = frappe.get_hooks('hrms'); print('hrms hooks:', list(h.keys())[:10])
+2026-12-13 20:45:42,452 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_app_version('hrms'))
+2026-12-13 20:45:42,763 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_app_version('erpnext'))
+2026-12-13 20:45:50,670 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute h=frappe.get_hooks('hrms'); print(list(h.keys())[:10])
+2026-12-13 20:45:50,984 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_version('hrms'))
+2026-12-13 20:45:51,288 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute print(frappe.get_version('erpnext'))
+2026-12-13 20:45:58,302 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute import frappe; h=frappe.get_hooks('hrms'); print(list(h.keys())[:10])
+2026-12-13 20:45:58,639 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute import frappe; print(frappe.get_version('hrms'))
+2026-12-13 20:45:58,998 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute import frappe; h=frappe.get_hooks('hrms'); print(list(h.keys())[:12])
+2026-12-13 20:45:59,314 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute import frappe; print(frappe.get_all('Workspace', fields=['title','module'], filters={'module':'HR'}))
+2026-12-13 20:46:05,334 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute import frappe\nh=frappe.get_hooks('hrms')\nprint(list(h.keys())[:10])
+2026-12-13 20:46:11,504 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute --help
+2026-12-13 20:46:19,198 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute --args 'hrms' frappe.get_hooks
+2026-12-13 20:46:19,522 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute --args 'hrms' frappe.get_version
+2026-12-13 20:46:20,020 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute --args 'HR' --kwargs fields=['title','module'] frappe.get_all
+2026-12-13 20:46:25,927 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks('hrms')
+2026-12-13 20:46:26,267 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version('hrms')
+2026-12-13 20:46:26,576 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all('Workspace', fields=['title','module'], filters={'module':'HR'})
+2026-12-13 20:46:33,872 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:46:34,182 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:46:34,664 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args 'Workspace' --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:46:40,056 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args 'Workspace' --kwargs fields=['title','module'], filters={'module':'HR'}
+2026-12-13 20:46:40,366 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:46:46,720 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args 'Workspace' --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:46:47,070 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:46:54,249 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:46:54,762 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:47:01,955 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:47:02,259 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:47:02,567 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:09,092 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:47:09,411 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:47:09,885 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:16,145 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:47:16,462 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:47:16,932 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:24,113 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:47:24,435 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:47:24,745 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:31,705 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:47:32,030 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:47:32,340 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:39,059 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:47:39,371 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:47:39,681 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:47:47,065 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:47:53,237 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:47:53,546 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:47:53,859 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:01,440 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:48:01,760 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:48:02,240 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:09,021 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:48:09,348 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:48:09,660 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:17,688 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:48:17,994 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:48:18,456 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:24,478 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:48:24,800 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:48:25,274 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:31,111 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:48:31,444 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:48:31,760 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:36,831 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:48:37,143 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:48:37,446 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:43,337 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:48:43,651 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:48:43,957 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:49,205 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:48:49,519 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:48:49,995 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:48:55,465 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:48:55,776 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:48:56,261 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:01,365 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:49:01,687 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:49:01,994 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:06,948 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:07,270 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:07,759 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:13,564 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:13,877 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:14,362 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:20,016 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:20,324 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:20,796 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:25,851 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:26,162 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:26,669 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:31,688 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:31,998 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:32,483 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:49:37,541 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:49:37,857 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:49:38,323 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:09,661 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:50:09,999 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:50:10,470 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:16,347 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:16,656 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:16,960 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:22,362 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:22,694 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:23,010 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:29,549 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:29,858 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:30,172 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:35,718 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:36,041 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:36,351 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:41,766 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:42,089 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:42,394 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:48,819 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:49,147 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:49,451 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:50:54,792 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args hrms
+2026-12-13 20:50:55,112 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args hrms
+2026-12-13 20:50:55,432 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:52:20,449 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks('hrms')
+2026-12-13 20:52:20,767 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version('hrms')
+2026-12-13 20:52:21,077 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all('Workspace', fields=['title','module'], filters={'module':'HR'})
+2026-12-13 20:53:36,548 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local doctor
+2026-12-13 20:53:47,642 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench list-apps
+2026-12-13 20:53:47,959 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench show-apps
+2026-12-13 20:53:52,002 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench list-apps --format json
+2026-12-13 20:53:57,049 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench list-apps
+2026-12-13 20:53:57,354 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench show-apps
+2026-12-13 20:54:01,875 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench list-apps
+2026-12-13 20:54:02,190 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps
+2026-12-13 20:54:06,727 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps --format json
+2026-12-13 20:54:11,555 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps
+2026-12-13 20:54:19,661 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps --format json
+2026-12-13 20:55:22,727 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps
+2026-12-13 20:55:23,221 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local show-config
+2026-12-13 20:55:23,535 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks('hrms')
+2026-12-13 20:55:29,902 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:55:30,227 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:55:30,708 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:55:37,112 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:55:37,433 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:55:37,904 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:55:43,888 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:55:44,212 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:55:44,701 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:55:51,806 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:55:52,136 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:55:52,622 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:55:58,537 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:55:58,839 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:55:59,316 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:05,431 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:05,752 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:06,222 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:13,086 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:13,391 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:13,867 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:19,746 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:20,076 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:20,545 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:27,263 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:27,561 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:28,036 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:34,631 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:34,948 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:35,423 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:41,532 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:41,851 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:42,328 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:48,177 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:48,502 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:48,993 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:56:54,705 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:56:55,025 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:56:55,521 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:02,284 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:02,601 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:03,085 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:08,792 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:09,106 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:09,606 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:16,848 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:17,169 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:17,639 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:24,121 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:24,428 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:24,922 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:31,144 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:31,465 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:31,954 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:38,817 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:39,124 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:39,599 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:57:46,352 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_hooks --args 'hrms'
+2026-12-13 20:57:46,659 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_version --args 'hrms'
+2026-12-13 20:57:47,136 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 20:58:29,106 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps
+2026-12-13 21:29:23,766 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local list-apps
+2026-12-13 21:29:24,363 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'HR'}}
+2026-12-13 21:29:28,932 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.get_all --args Workspace --kwargs {'fields': ['title','module'], 'filters': {'module':'Payroll'}}
+2026-12-13 21:47:46,273 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --version
+2026-12-13 21:48:18,962 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local show-config
+2026-12-13 21:48:19,347 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabJob%';
+2026-12-13 21:48:30,934 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DESCRIBE `tabJob Applicant`;
+2026-12-13 21:48:31,227 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console --no-browser --quiet
+2026-12-13 21:48:37,236 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:50:03,199 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:50:03,475 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, method, traceback FROM `tabError Log` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:50:15,380 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, method FROM `tabError Log` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:51:20,434 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, retry, priority, creation FROM `tabEmail Queue` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:51:20,726 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, communication_type, subject, sent_or_received, creation FROM `tabCommunication` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:51:31,638 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, method FROM `tabError Log` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:51:42,053 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabJob%';
+2026-12-13 21:51:53,146 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson' LIMIT 1;
+2026-12-13 21:52:00,837 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local backup
+2026-12-13 21:52:14,059 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:52:15,188 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:52:16,256 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, retry, priority, creation FROM `tabEmail Queue` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:52:16,516 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, communication_type, subject, sent_or_received, creation FROM `tabCommunication` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:52:16,787 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:52:21,820 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:52:30,867 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:52:31,131 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:52:31,397 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:52:32,512 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabEmail Queue`;
+2026-12-13 21:52:32,793 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, retry, priority, creation FROM `tabEmail Queue` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:52:33,052 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabCommunication`;
+2026-12-13 21:52:33,315 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, communication_type, subject, sent_or_received, creation FROM `tabCommunication` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:52:41,490 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, email_account, send_email, enable_outgoing, enable_incoming, default_outgoing FROM `tabEmail Account` LIMIT 10;
+2026-12-13 21:52:41,757 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, email_account, send_email, enable_outgoing, enable_incoming, default_outgoing FROM `tabEmail Account`;
+2026-12-13 21:52:46,144 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DESCRIBE `tabEmail Account`;
+2026-12-13 21:52:46,405 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT * FROM `tabEmail Account` LIMIT 10;
+2026-12-13 21:52:54,053 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:52:54,337 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 3;
+2026-12-13 21:53:00,822 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:53:08,317 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 21:53:09,162 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:53:09,421 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:53:13,758 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:53:14,030 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 8;
+2026-12-13 21:53:18,986 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 8;
+2026-12-13 21:53:26,527 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:53:26,785 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 10;
+2026-12-13 21:53:32,983 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 21:53:33,249 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, status FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 8;
+2026-12-13 21:54:15,571 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, method FROM `tabError Log` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:54:15,840 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabError Log`;
+2026-12-13 21:54:22,203 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, creation, method FROM `tabError Log` ORDER BY creation DESC LIMIT 5;
+2026-12-13 21:54:22,461 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabError Log`;
+2026-12-13 21:54:37,133 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson' LIMIT 1;
+2026-12-13 21:54:46,424 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson' LIMIT 1;
+2026-12-13 21:54:46,691 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` LIMIT 40;
+2026-12-13 21:54:54,028 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parentrole, childrole FROM `tabRole Profile` LIMIT 20;
+2026-12-13 21:54:54,295 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson';
+2026-12-13 21:55:00,236 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE '%Role%';
+2026-12-13 21:55:00,524 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson';
+2026-12-13 21:55:11,488 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabRole` WHERE name='Chairperson';
+2026-12-13 21:55:24,919 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES;
+2026-12-13 21:55:49,289 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local backup
+2026-12-13 22:01:43,045 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabJob Opening';
+2026-12-13 22:01:43,319 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DESCRIBE `tabJob Opening`;
+2026-12-13 22:02:06,051 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:02:07,138 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, publish_salary_range, publish_applications_received FROM `tabJob Opening` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:02:15,079 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabCompany` LIMIT 3;
+2026-12-13 22:02:15,356 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDepartment` LIMIT 5;
+2026-12-13 22:02:15,628 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:02:16,741 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, publish_salary_range, publish_applications_received FROM `tabJob Opening` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:02:22,732 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish FROM `tabJob Opening` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:02:29,854 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:02:32,086 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish FROM `tabJob Opening` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:02:39,966 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:02:42,043 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, designation FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:02:47,539 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, designation FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:02:53,217 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, designation, company FROM `tabJob Opening` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:02:53,495 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company FROM `tabCompany` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:02:53,772 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company FROM `tabDepartment` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:02:54,040 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company, department FROM `tabDesignation` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:02:59,893 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company FROM `tabCompany` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:03:00,197 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company FROM `tabDepartment` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:03:00,481 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, department FROM `tabDesignation` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:03:00,769 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_title, status, publish, designation, company FROM `tabJob Opening` ORDER BY creation DESC LIMIT 8;
+2026-12-13 22:03:07,136 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:03:24,123 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabJob Opening';
+2026-12-13 22:03:24,422 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DESCRIBE `tabJob Opening`;
+2026-12-13 22:03:26,541 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:03:35,210 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:03:35,745 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name IN ('HR-OPN-2026-0001');
+2026-12-13 22:03:36,006 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabCompany` WHERE name='TestLab09Company';
+2026-12-13 22:03:36,270 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDepartment` WHERE name='Test Lab 09 Dept - TL09';
+2026-12-13 22:03:36,530 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDesignation` WHERE name='Frontend Engineer TL09';
+2026-12-13 22:03:43,525 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:03:43,803 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabCompany` WHERE name='TestLab09Company';
+2026-12-13 22:03:44,064 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDepartment` WHERE name='Test Lab 09 Dept - TL09';
+2026-12-13 22:03:44,336 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDesignation` WHERE name='Frontend Engineer TL09';
+2026-12-13 22:05:30,442 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:05:32,462 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, source, email_id FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:05:32,813 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, rating FROM `tabJob Applicant` WHERE email_id='alice@example.com';
+2026-12-13 22:05:33,158 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:05:47,721 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabJob Applicant`;
+2026-12-13 22:06:02,198 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant Source`;
+2026-12-13 22:06:08,931 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:06:15,317 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:06:16,211 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant Source`;
+2026-12-13 22:06:24,990 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:06:36,949 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, source, applicant_rating FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:06:50,290 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant Source` WHERE name='Website';
+2026-12-13 22:06:50,635 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, source, source_name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:06:58,875 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, source_name FROM `tabJob Applicant Source`;
+2026-12-13 22:06:59,413 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, source, source_name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:07:16,214 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant_name, status, source, applicant_rating FROM `tabJob Applicant` WHERE email_id='alice@example.com';
+2026-12-13 22:07:25,766 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:07:26,757 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:27,265 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:07:37,222 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:07:38,281 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:38,779 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:07:39,266 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabCompany` WHERE name='Lab10Company';
+2026-12-13 22:07:39,769 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDepartment` WHERE name LIKE 'Lab 10 Dept%';
+2026-12-13 22:07:40,263 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabDesignation` WHERE name LIKE 'Lab 10 Engineer%';
+2026-12-13 22:07:47,330 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, email_id FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:47,820 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:48,305 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:57,785 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant` WHERE name IN ('alice@example.com','emptyx@example.com','emptyx@example.com-1','emptyx2@example.com');
+2026-12-13 22:07:58,268 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id IN ('alice@example.com','emptyx@example.com','emptyx2@example.com');
+2026-12-13 22:07:58,765 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant Source` WHERE name='Website';
+2026-12-13 22:07:59,261 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant Source` WHERE name='Website';
+2026-12-13 22:07:59,763 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant Source` WHERE name='Website';
+2026-12-13 22:08:22,586 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabInterview';
+2026-12-13 22:08:23,093 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabInterview Feedback';
+2026-12-13 22:08:23,618 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:08:26,076 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, applicant, interview_type, interview_date, interview_time, status FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:26,570 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, applicant, status, average_rating FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:27,150 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:08:28,121 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` WHERE applicant='bob@example.com';
+2026-12-13 22:08:28,621 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` WHERE applicant='bob@example.com';
+2026-12-13 22:08:35,699 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabInterview`;
+2026-12-13 22:08:36,203 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabInterview Feedback`;
+2026-12-13 22:08:49,632 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:50,141 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, job_applicant, status FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:50,630 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='bob@example.com';
+2026-12-13 22:08:51,146 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Type` WHERE interview_type='Technical Screen';
+2026-12-13 22:08:51,639 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:08:58,553 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:59,074 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:08:59,558 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:00,043 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Type` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:00,525 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:19,113 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:09:21,407 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, interview_type, scheduled_on, from_time, to_time, status FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:21,892 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, job_applicant, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:22,390 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:22,879 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:23,372 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:09:24,418 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='bob@example.com';
+2026-12-13 22:09:24,895 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:25,378 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:33,679 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabInterview`;
+2026-12-13 22:09:34,175 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status, scheduled_on, from_time, to_time FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:47,155 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:09:49,477 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status, scheduled_on, from_time, to_time FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:49,968 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, job_applicant, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:09:57,007 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status, scheduled_on, from_time, to_time FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:10:10,235 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:10:12,591 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status, scheduled_on, from_time, to_time, average_rating FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:10:13,091 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, job_applicant, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:10:21,319 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_applicant, status, scheduled_on, from_time, to_time, average_rating FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:10:21,812 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, job_applicant, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:10:22,298 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview Feedback` WHERE job_applicant='bob3@example.com' OR interview IN ('HR-INT-2026-0001','HR-INT-2026-0002');
+2026-12-13 22:10:22,801 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview` WHERE job_applicant='bob3@example.com' OR name IN ('HR-INT-2026-0001','HR-INT-2026-0002');
+2026-12-13 22:10:23,304 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant` WHERE name='bob3@example.com';
+2026-12-13 22:10:23,814 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview Type` WHERE interview_type='Technical Screen';
+2026-12-13 22:10:24,304 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:10:24,841 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='bob3@example.com';
+2026-12-13 22:10:25,342 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com';
+2026-12-13 22:10:25,842 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` WHERE job_applicant='bob3@example.com';
+2026-12-13 22:10:35,688 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com' OR name IN ('HR-INT-2026-0001','HR-INT-2026-0002');
+2026-12-13 22:10:36,194 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview` WHERE name IN (SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com' OR name IN ('HR-INT-2026-0001','HR-INT-2026-0002'));
+2026-12-13 22:10:36,686 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` WHERE interview IN (SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com' OR name IN ('HR-INT-2026-0001','HR-INT-2026-0002')) OR job_applicant='bob3@example.com';
+2026-12-13 22:10:37,187 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview Feedback` WHERE interview IN (SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com' OR name IN ('HR-INT-2026-0001','HR-INT-2026-0002')) OR job_applicant='bob3@example.com';
+2026-12-13 22:10:37,706 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant` WHERE name='bob3@example.com';
+2026-12-13 22:10:38,215 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabInterview Type` WHERE name IN (SELECT name FROM `tabInterview Type` WHERE name='Technical Screen');
+2026-12-13 22:10:38,714 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:10:39,236 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='bob3@example.com';
+2026-12-13 22:10:39,730 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` WHERE job_applicant='bob3@example.com';
+2026-12-13 22:10:40,234 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` WHERE job_applicant='bob3@example.com';
+2026-12-13 22:10:40,725 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Type` WHERE name='Technical Screen';
+2026-12-13 22:10:41,230 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:10:49,011 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:11:47,111 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:11:49,315 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:11:50,880 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, interviewer, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:11:51,378 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, skill, rating, notes FROM `tabSkill Assessment` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:11:51,908 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:11:53,212 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:11:53,726 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:12:03,281 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabSkill Assessment`;
+2026-12-13 22:12:03,771 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, skill, rating FROM `tabSkill Assessment` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:12:04,286 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, interviewer, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:14,084 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:14,579 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:15,070 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:15,573 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Type` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:16,064 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:34,116 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:12:36,558 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, interviewer, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:37,055 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, skill, rating FROM `tabSkill Assessment` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:12:37,571 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:12:44,801 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, interviewer, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:45,297 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, skill, rating FROM `tabSkill Assessment` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:12:50,489 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:50,986 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:12:51,484 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:01,251 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Account` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:01,751 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Domain` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:02,247 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Template` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:02,732 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Queue` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:03,230 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Queue Recipient` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:03,727 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabSent Email` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:04,216 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabCommunication` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:05,640 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:13:14,485 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Account` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:16,111 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:13:17,100 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Account` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:22,773 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Account` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:23,282 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, email_id, enable_outgoing, enable_incoming, smtp_server, smtp_port FROM `tabEmail Account` WHERE name='Dispatch Notification';
+2026-12-13 22:13:30,844 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:31,336 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:31,827 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:32,314 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:32,809 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:33,321 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tab Account' 
+2026-12-13 22:13:33,839 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT table_name FROM information_schema.tables WHERE table_name LIKE 'tab%%Email%%';
+2026-12-13 22:13:40,674 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:13:47,971 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, interview, interviewer, result, average_rating, feedback FROM `tabInterview Feedback` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:48,473 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, skill, rating FROM `tabSkill Assessment` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:13:48,984 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:49,472 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:49,959 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabInterview Type` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:50,459 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmail Account` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:13:55,725 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 22:13:56,205 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Opening`;
+2026-12-13 22:13:56,696 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview`;
+2026-12-13 22:13:57,215 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview Feedback`;
+2026-12-13 22:13:57,717 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview Type`;
+2026-12-13 22:13:58,262 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabEmail Account`;
+2026-12-13 22:14:07,909 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT table_name FROM information_schema.tables WHERE table_name IN ('tabEmail Account','tabEmail Queue','tabEmail Queue Recipient','tabEmail Domain','tabEmail Template','tabSent Email','tabCommunication') ORDER BY table_name;
+2026-12-13 22:14:17,314 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT table_name FROM information_schema.tables WHERE table_name IN ('tabEmail Account','tabEmail Queue','tabEmail Queue Recipient','tabEmail Domain','tabEmail Template','tabSent Email','tabCommunication') ORDER BY table_name;
+2026-12-13 22:14:18,793 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:14:29,574 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:14:37,983 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:14:39,780 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:14:46,956 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:14:59,300 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:15:06,098 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.sendmail --recipients nobody@example.com --subject Lab15 test --message body
+2026-12-13 22:15:06,541 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console --no-color
+2026-12-13 22:15:12,063 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.sendmail {'recipients':['nobody@example.com'],'subject':'Lab15 test','message':'body'}
+2026-12-13 22:15:12,482 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute frappe.sendmail({'recipients':['nobody@example.com'],'subject':'Lab15 test','message':'body'})
+2026-12-13 22:15:40,021 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabEmployee Boarding Activity';
+2026-12-13 22:15:40,572 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabEmployee Boarding Activity`;
+2026-12-13 22:15:52,640 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT table_name FROM information_schema.tables WHERE table_name IN ('tabEmployee Onboarding','tabEmployee Boarding Activity','tabJob Offer','tabEmployee') ORDER BY table_name;
+2026-12-13 22:15:53,345 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local execute hrms.hr.doctype.interview.interview.send_interview_reminder
+2026-12-13 22:16:21,257 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:16:26,946 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:16:28,674 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:16:29,210 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, status, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:16:29,796 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:16:36,911 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabEmployee Onboarding`;
+2026-12-13 22:16:37,600 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabEmployee Boarding Activity`;
+2026-12-13 22:16:47,946 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:16:48,547 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:16:49,083 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:16:50,135 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='eve@example.com';
+2026-12-13 22:16:50,664 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:16:51,209 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:17:09,010 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:17:13,138 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:17:14,670 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:17:15,166 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:17:15,721 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:17:22,890 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:17:23,388 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:17:34,632 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:17:46,110 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:17:46,629 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:17:56,534 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW TABLES LIKE 'tabJob Offer';
+2026-12-13 22:17:57,036 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SHOW COLUMNS FROM `tabJob Offer`;
+2026-12-13 22:17:57,583 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:18:13,921 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:18:16,058 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:18:18,247 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:18,761 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:18:19,254 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:33,764 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:18:39,043 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:39,564 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:18:40,108 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:48,984 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, docstatus FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:49,601 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, docstatus FROM `tabJob Opening` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:18:50,158 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, docstatus FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:04,434 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:19:09,160 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:09,644 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:19:10,137 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:19,293 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:19:20,624 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:21,122 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:19:21,611 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:31,313 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:19:32,685 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:33,202 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:19:33,693 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:43,238 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:19:44,654 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:19:45,181 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:19:45,692 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:04,228 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:20:08,629 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:20:09,850 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:10,358 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:20:10,896 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:21,257 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:21,743 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:20:22,260 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:22,759 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabEmployee Boarding Activity` WHERE parent='HR-EMP-ONB-2026-00001';
+2026-12-13 22:20:23,246 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabEmployee Onboarding` WHERE name='HR-EMP-ONB-2026-00001';
+2026-12-13 22:20:23,750 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Offer` WHERE name='HR-OFF-2026-00001';
+2026-12-13 22:20:24,295 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:20:24,835 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabJob Applicant` WHERE name='eve@example.com';
+2026-12-13 22:20:25,365 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabDesignation` WHERE name='Lab 14 Engineer';
+2026-12-13 22:20:25,892 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabDepartment` WHERE name='Lab 14 Dept';
+2026-12-13 22:20:26,430 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e DELETE FROM `tabCompany` WHERE name='Lab14Company';
+2026-12-13 22:20:26,972 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Applicant` WHERE email_id='eve@example.com';
+2026-12-13 22:20:27,537 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Opening` WHERE name='HR-OPN-2026-0001';
+2026-12-13 22:20:28,087 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabJob Offer` WHERE name='HR-OFF-2026-00001';
+2026-12-13 22:20:28,659 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name FROM `tabEmployee Onboarding` WHERE name='HR-EMP-ONB-2026-00001';
+2026-12-13 22:20:36,122 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:36,632 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:20:37,131 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:50,770 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:20:55,449 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:20:55,934 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:20:56,453 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:07,716 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:09,060 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:09,572 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:21:10,087 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:21,521 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:22,850 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:23,344 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:21:23,844 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:33,239 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:34,555 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:35,050 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:21:35,529 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:45,869 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:46,830 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:48,146 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:48,653 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:21:49,136 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:21:58,331 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:21:59,653 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:00,158 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:00,676 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:07,654 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:08,141 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:08,646 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:19,010 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:22:20,354 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:20,864 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:21,379 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:28,503 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:22:38,127 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:38,658 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:39,152 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:47,180 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:47,804 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:48,352 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:55,291 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:22:55,801 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:22:56,311 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:03,181 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:03,710 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:04,208 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:10,721 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:11,239 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:11,753 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:18,527 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:19,031 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:19,521 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:26,369 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:26,900 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:27,437 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:34,797 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:35,281 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:35,783 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:42,977 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:43,492 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:43,995 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:51,506 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:52,001 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:52,505 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:58,809 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:23:59,328 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:23:59,868 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:06,205 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:06,718 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:24:07,240 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:14,854 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:15,353 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:24:15,880 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:23,069 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:23,569 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:24:24,077 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:39,924 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:24:41,261 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:41,771 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:24:42,287 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:53,188 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:24:54,493 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:24:55,028 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:24:55,528 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:06,631 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:25:07,911 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:08,403 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:08,888 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:16,146 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:16,647 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:17,142 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:23,782 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:24,278 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:24,771 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:32,554 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:33,078 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:33,571 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:40,036 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:40,522 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:41,005 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:48,140 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:48,688 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:49,184 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:55,942 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:25:56,437 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:25:56,925 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:05,510 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:06,004 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:06,499 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:13,584 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:14,085 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:14,593 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:21,031 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:21,572 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:22,090 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:29,017 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:29,520 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:30,032 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:37,181 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:37,675 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:38,179 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:45,085 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:45,589 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:46,100 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:52,753 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:26:53,287 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:26:53,780 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:01,405 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:01,909 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:27:02,403 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:09,152 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:09,660 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:27:10,170 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:17,200 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:17,700 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:27:18,216 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:30,356 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Applicant`;
+2026-12-13 22:27:30,830 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Opening`;
+2026-12-13 22:27:31,323 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview`;
+2026-12-13 22:27:31,800 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview Feedback`;
+2026-12-13 22:27:32,307 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabInterview Type`;
+2026-12-13 22:27:32,788 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabEmail Account`;
+2026-12-13 22:27:33,286 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabEmployee Onboarding`;
+2026-12-13 22:27:33,768 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabEmployee Boarding Activity`;
+2026-12-13 22:27:34,287 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabJob Offer`;
+2026-12-13 22:27:34,787 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabCompany`;
+2026-12-13 22:27:35,290 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabDepartment`;
+2026-12-13 22:27:35,782 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT COUNT(*) AS cnt FROM `tabDesignation`;
+2026-12-13 22:27:42,782 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, company_name FROM `tabCompany` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:27:43,283 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, department_name, company FROM `tabDepartment` ORDER BY creation DESC LIMIT 15;
+2026-12-13 22:27:43,830 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, designation_name, department, company FROM `tabDesignation` ORDER BY creation DESC LIMIT 15;
+2026-12-13 22:27:53,043 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:27:54,361 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, employee, job_offer, job_applicant, employee_name, boarding_status FROM `tabEmployee Onboarding` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:27:54,862 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT parent, activity_name, user, role, task, begin_on FROM `tabEmployee Boarding Activity` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:27:55,359 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date, designation FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:29:07,444 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:29:08,723 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, job_opening, offered_salary, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:29:09,231 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT table_name FROM information_schema.tables WHERE table_name IN ('tabJob Offer Term Template','tabJob Offer Term','tabJob Offer Component','tabJob Offer','tabEmail Template','tabEmail Account','tabEmail Queue','tabEmail Domain','tabEmail Queue Recipient','tabCommunication') ORDER BY table_name;
+2026-12-13 22:29:27,008 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:29:28,055 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offered_salary, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:29:28,566 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, `tabJob Offer Term Template`.currency, note FROM `tabJob Offer Term Template` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:29:29,079 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, job_offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:29:29,568 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT 'Email Account', COUNT(*) FROM `tabEmail Account` UNION ALL SELECT 'Email Queue', COUNT(*) FROM `tabEmail Queue` UNION ALL SELECT 'Email Domain', COUNT(*) FROM `tabEmail Domain` UNION ALL SELECT 'Email Queue Recipient', COUNT(*) FROM `tabEmail Queue Recipient` UNION ALL SELECT 'Email Template', COUNT(*) FROM `tabEmail Template` UNION ALL SELECT 'Communication', COUNT(*) FROM `tabCommunication`;
+2026-12-13 22:29:42,577 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, fieldtype, label FROM `tabJob Offer` ORDER BY idx;
+2026-12-13 22:29:43,084 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, fieldtype, label FROM `tabJob Offer Term Template` ORDER BY idx;
+2026-12-13 22:29:43,579 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, fieldtype, label FROM `tabJob Offer Term` ORDER BY idx;
+2026-12-13 22:29:44,097 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, fieldtype, label FROM `tabJob Offer Component` ORDER BY idx;
+2026-12-13 22:29:52,501 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer' ORDER BY idx;
+2026-12-13 22:29:53,048 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer Term Template' ORDER BY idx;
+2026-12-13 22:29:53,545 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT field, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer Term' ORDER BY idx;
+2026-12-13 22:30:01,671 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer' ORDER BY idx;
+2026-12-13 22:30:02,171 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer Term Template' ORDER BY idx;
+2026-12-13 22:30:02,684 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Offer Term' ORDER BY idx;
+2026-12-13 22:30:08,249 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Job Opening' ORDER BY idx LIMIT 40;
+2026-12-13 22:30:13,558 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status FROM `tabJob Opening` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:30:18,251 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT NAME, status FROM `tabJob Opening` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:30:23,345 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) as cnt FROM `tabJob Opening`;
+2026-12-13 22:30:39,011 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:30:40,031 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:30:40,560 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:30:46,816 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:30:47,309 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:00,606 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:31:01,709 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:02,218 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:08,958 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:09,495 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:16,753 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:31:17,804 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:18,329 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:24,593 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:25,110 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:30,853 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:31,381 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:31:37,586 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabEmail Account`;
+2026-12-13 22:31:38,121 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabEmail Queue`;
+2026-12-13 22:31:38,625 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabEmail Domain`;
+2026-12-13 22:31:39,122 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabEmail Queue Recipient`;
+2026-12-13 22:31:39,631 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabEmail Template`;
+2026-12-13 22:31:40,133 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) AS cnt FROM `tabCommunication`;
+2026-12-13 22:31:53,373 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:31:54,444 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant, offer_date FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:31:54,937 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:32:00,635 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:32:01,147 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:32:05,708 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:32:06,233 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:32:12,235 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:12,738 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:13,240 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:19,484 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:32:19,991 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, offer_term FROM `tabJob Offer Term` ORDER BY creation DESC LIMIT 3;
+2026-12-13 22:32:25,297 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:25,806 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:26,309 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:31,783 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:32,281 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:32,779 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:38,520 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:39,076 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:39,608 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:45,534 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:46,019 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:46,511 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:52,030 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:52,513 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:53,002 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:32:58,513 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:32:59,028 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:32:59,559 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:33:05,126 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:33:05,619 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:33:06,116 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:33:11,471 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:33:11,951 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:33:12,443 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:33:17,922 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:33:18,474 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:33:18,984 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:33:24,314 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer`;
+2026-12-13 22:33:24,813 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term`;
+2026-12-13 22:33:25,330 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Offer Term Template`;
+2026-12-13 22:33:43,573 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:33:48,514 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:33:53,197 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:33:58,000 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:34:02,861 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:34:08,467 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, job_applicant FROM `tabJob Offer` ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:36:54,803 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
+2026-12-13 22:36:56,034 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, published, closes_on, company, department FROM `tabJob Opening` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:37:02,198 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabJob Opening`;
+2026-12-13 22:37:02,683 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, status, closes_on, company, department FROM `tabJob Opening` ORDER BY creation DESC LIMIT 10;
+2026-12-13 22:37:03,199 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, route, publish, published_on FROM `tabWeb Form` WHERE doc_type = 'Job Applicant' ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:37:07,973 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Web Form' AND parentfield = 'columns' ORDER BY idx LIMIT 20;
+2026-12-13 22:37:08,485 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT count(*) FROM `tabWeb Form` WHERE doc_type = 'Job Applicant';
+2026-12-13 22:37:08,984 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT name, published_on FROM `tabWeb Form` WHERE doc_type = 'Job Applicant' ORDER BY creation DESC LIMIT 5;
+2026-12-13 22:37:18,188 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Web Form' AND parentfield = 'columns' ORDER BY idx;
+2026-12-13 22:37:22,247 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local mariadb -e SELECT fieldname, label, fieldtype FROM `tabDocField` WHERE parent = 'Web Form';
+2026-12-13 22:38:13,841 INFO /home/manju/.local/share/pipx/venvs/frappe-bench/bin/bench --site site1.local console
